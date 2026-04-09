@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>创建中心 - 星野</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --surface: #121214;
+    --surface-dim: #1C1D20;
+    --surface-container: #282A2E;
+    --text-1: rgba(255,255,255,0.9);
+    --text-2: rgba(255,255,255,0.75);
+    --text-3: rgba(255,255,255,0.6);
+    --text-4: rgba(255,255,255,0.5);
+    --text-5: rgba(255,255,255,0.35);
+    --primary: #FFD980;
+    --primary-text: #161823;
+    --secondary: #2EA7FF;
+    --error: #F55762;
+    --divider: rgba(255,255,255,0.06);
+    --s0: 2px; --s1: 4px; --s2: 8px; --s3: 12px;
+    --s4: 16px; --s5: 20px; --s6: 24px; --s7: 32px;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  body {
+    font-family: "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    background: #000;
+    color: var(--text-1);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── Phone Frame ── */
+  .phone {
+    width: 390px;
+    height: 844px;
+    margin: 0 auto;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TopBar 98px ── */
+  .topbar {
+    flex-shrink: 0;
+    background: var(--surface);
+    z-index: 100;
+  }
+  .status-bar {
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 var(--s4) var(--s2);
+  }
+  .status-bar-time { font-size: 16px; font-weight: 500; }
+  .nav-bar {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--s4);
+    justify-content: space-between;
+  }
+  .nav-title { font-size: 18px; font-weight: 500; }
+  .nav-actions { display: flex; gap: var(--s4); }
+  .nav-actions button {
+    background: none; border: none; color: var(--text-1);
+    width: 24px; height: 24px; cursor: pointer; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── Tab Pages ── */
+  .tab-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-page { display: none; padding: var(--s4); padding-bottom: var(--s2); min-height: 100%; }
+  .tab-page.active { display: block; }
+
+  /* ── Bottom Nav ── */
+  .bottom-nav {
+    flex-shrink: 0;
+    height: 83px;
+    background: var(--surface-dim);
+    border-top: 0.5px solid var(--divider);
+    display: flex;
+    padding-bottom: 20px; /* safe area */
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s1);
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--text-4);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 400;
+    transition: color 200ms var(--ease-standard);
+    padding: 0;
+  }
+  .nav-item .nav-icon { width: 24px; height: 24px; }
+  .nav-item.active { color: var(--text-1); font-weight: 500; }
+
+  /* ── Section ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--s3);
+  }
+  .section-title { font-size: 18px; font-weight: 500; }
+  .section-more {
+    font-size: 12px; font-weight: 400; color: var(--text-3);
+    display: flex; align-items: center; gap: var(--s1);
+    background: none; border: none; cursor: pointer; font-family: inherit;
+  }
+
+  /* ── Card Base ── */
+  .card {
+    background: var(--surface-dim);
+    border-radius: var(--s3);
+    padding: var(--s4);
+    cursor: pointer;
+    transition: opacity 200ms var(--ease-standard);
+  }
+  .card:active { opacity: 0.7; }
+
+  /* ── 创作 Tab ── */
+  .create-banner {
+    background: var(--surface-dim);
+    border-radius: var(--s3);
+    padding: var(--s6) var(--s4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s3);
+    margin-bottom: var(--s4);
+  }
+  .create-banner-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,217,128,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+  }
+  .create-banner-title { font-size: 16px; font-weight: 500; }
+  .create-banner-desc { font-size: 12px; color: var(--text-3); }
+  .create-banner-btn {
+    height: 36px; min-width: 120px;
+    border-radius: 18px;
+    background: var(--primary);
+    border: none; cursor: pointer;
+    font-family: inherit;
+    font-size: 14px; font-weight: 500;
+    color: var(--primary-text);
+    padding: 0 var(--s5);
+    margin-top: var(--s2);
+    transition: opacity 200ms var(--ease-standard);
+  }
+  .create-banner-btn:active { opacity: 0.8; }
+
+  .draft-list { display: flex; flex-direction: column; gap: var(--s3); }
+  .draft-card {
+    display: flex;
+    gap: var(--s3);
+    align-items: center;
+  }
+  .draft-avatar {
+    width: 48px; height: 48px;
+    border-radius: var(--s2);
+    background: var(--surface-container);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: var(--text-3);
+    overflow: hidden;
+  }
+  .draft-info { flex: 1; display: flex; flex-direction: column; gap: var(--s0); }
+  .draft-name { font-size: 14px; font-weight: 500; }
+  .draft-meta { font-size: 12px; color: var(--text-4); }
+  .draft-status {
+    font-size: 11px; font-weight: 400;
+    padding: var(--s1) var(--s2);
+    border-radius: var(--s1);
+    flex-shrink: 0;
+  }
+  .draft-status.published { background: rgba(255,217,128,0.1); color: var(--primary); }
+  .draft-status.draft { background: var(--surface-container); color: var(--text-3); }
+
+  /* ── Stats Row ── */
+  .stats-row {
+    display: flex;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+  }
+  .stat-card {
+    flex: 1;
+    background: var(--surface-dim);
+    border-radius: var(--s3);
+    padding: var(--s3) var(--s4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s0);
+  }
+  .stat-num {
+    font-family: "Outfit", sans-serif;
+    font-size: 22px; font-weight: 500;
+    color: var(--text-1);
+  }
+  .stat-label { font-size: 11px; color: var(--text-3); }
+
+  /* ── 素材库 Tab ── */
+  .asset-tabs {
+    display: flex;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+  }
+  .asset-tab {
+    height: 28px;
+    padding: 0 var(--s3);
+    border-radius: 14px;
+    border: none;
+    background: var(--surface-dim);
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 12px; font-weight: 400;
+    cursor: pointer;
+    transition: all 200ms var(--ease-standard);
+  }
+  .asset-tab.active {
+    background: rgba(255,255,255,0.9);
+    color: var(--primary-text);
+    font-weight: 500;
+  }
+
+  .asset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+  }
+  .asset-card {
+    background: var(--surface-dim);
+    border-radius: var(--s3);
+    overflow: hidden;
+    cursor: pointer;
+    transition: opacity 200ms var(--ease-standard);
+  }
+  .asset-card:active { opacity: 0.7; }
+  .asset-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--surface-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-4);
+  }
+  .asset-card-info { padding: var(--s3); }
+  .asset-card-name { font-size: 13px; font-weight: 500; margin-bottom: var(--s0); }
+  .asset-card-meta { font-size: 11px; color: var(--text-4); }
+
+  /* ── Upload Button ── */
+  .upload-area {
+    border: 1px dashed rgba(255,255,255,0.15);
+    border-radius: var(--s3);
+    padding: var(--s6) var(--s4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s2);
+    color: var(--text-3);
+    cursor: pointer;
+    margin-bottom: var(--s4);
+    transition: border-color 200ms var(--ease-standard);
+  }
+  .upload-area:hover { border-color: var(--primary); }
+  .upload-label { font-size: 13px; }
+  .upload-hint { font-size: 11px; color: var(--text-4); }
+
+  /* ── 灵感 Tab ── */
+  .inspire-card {
+    background: var(--surface-dim);
+    border-radius: var(--s3);
+    overflow: hidden;
+    margin-bottom: var(--s3);
+    cursor: pointer;
+    transition: opacity 200ms var(--ease-standard);
+  }
+  .inspire-card:active { opacity: 0.7; }
+  .inspire-cover {
+    width: 100%;
+    height: 160px;
+    background: var(--surface-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-4);
+    position: relative;
+  }
+  .inspire-tag {
+    position: absolute;
+    top: var(--s3);
+    left: var(--s3);
+    height: 20px;
+    padding: 0 var(--s2);
+    border-radius: 10px;
+    background: rgba(255,217,128,0.15);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+  }
+  .inspire-body { padding: var(--s3) var(--s4); }
+  .inspire-title { font-size: 14px; font-weight: 500; margin-bottom: var(--s1); }
+  .inspire-desc {
+    font-size: 12px; color: var(--text-3);
+    line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .inspire-footer {
+    padding: 0 var(--s4) var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .inspire-author {
+    display: flex; align-items: center; gap: var(--s2);
+    font-size: 11px; color: var(--text-4);
+  }
+  .inspire-author-avatar {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--surface-container);
+  }
+  .inspire-actions {
+    display: flex; gap: var(--s4);
+    color: var(--text-4);
+  }
+  .inspire-action {
+    display: flex; align-items: center; gap: var(--s1);
+    font-size: 11px; color: var(--text-4);
+    background: none; border: none; cursor: pointer; font-family: inherit;
+    padding: 0;
+  }
+
+  /* ── Trending Tags ── */
+  .trending-tags {
+    display: flex;
+    gap: var(--s2);
+    overflow-x: auto;
+    margin-bottom: var(--s4);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .trending-tags::-webkit-scrollbar { display: none; }
+  .trending-tag {
+    height: 32px;
+    padding: 0 var(--s4);
+    border-radius: 16px;
+    background: var(--surface-dim);
+    border: none;
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 13px; font-weight: 400;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 200ms var(--ease-standard);
+  }
+  .trending-tag.active {
+    background: rgba(255,255,255,0.9);
+    color: var(--primary-text);
+    font-weight: 500;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 390px) {
+    .phone { width: 100%; height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <!-- TopBar -->
+  <div class="topbar">
+    <div class="status-bar"><span class="status-bar-time">9:41</span></div>
+    <div class="nav-bar">
+      <span class="nav-title">创建中心</span>
+      <div class="nav-actions">
+        <button><i data-lucide="search" style="width:24px;height:24px;"></i></button>
+        <button><i data-lucide="bell" style="width:24px;height:24px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Tab: 创作 ═══ -->
+  <div class="tab-content">
+    <div class="tab-page active" id="page-create">
+
+      <!-- Create Banner -->
+      <div class="create-banner">
+        <div class="create-banner-icon">
+          <i data-lucide="sparkles" style="width:24px;height:24px;"></i>
+        </div>
+        <span class="create-banner-title">创建你的智能体</span>
+        <span class="create-banner-desc">赋予 AI 独特的性格，与全世界分享</span>
+        <button class="create-banner-btn" onclick="location.href='create_agent.html'">开始创建</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-num">3</span>
+          <span class="stat-label">已发布</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">1.2K</span>
+          <span class="stat-label">总对话</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">286</span>
+          <span class="stat-label">收藏</span>
+        </div>
+      </div>
+
+      <!-- My Agents -->
+      <div class="section-header">
+        <span class="section-title">我的智能体</span>
+        <button class="section-more" onclick="location.href='my_agents.html'">
+          查看全部 <i data-lucide="chevron-right" style="width:12px;height:12px;"></i>
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: var(--s3);" onclick="location.href='agent_detail.html'">>
+        <div class="draft-list">
+          <div class="draft-card">
+            <div class="draft-avatar">🐱</div>
+            <div class="draft-info">
+              <span class="draft-name">猫咪心理师</span>
+              <span class="draft-meta">856 次对话 · 182 收藏</span>
+            </div>
+            <span class="draft-status published">已发布</span>
+          </div>
+          <div style="height:0.5px;background:var(--divider);margin:var(--s1) 0;"></div>
+          <div class="draft-card">
+            <div class="draft-avatar">🧙</div>
+            <div class="draft-info">
+              <span class="draft-name">奇幻世界向导</span>
+              <span class="draft-meta">324 次对话 · 97 收藏</span>
+            </div>
+            <span class="draft-status published">已发布</span>
+          </div>
+          <div style="height:0.5px;background:var(--divider);margin:var(--s1) 0;"></div>
+          <div class="draft-card">
+            <div class="draft-avatar">📝</div>
+            <div class="draft-info">
+              <span class="draft-name">文案灵感助手</span>
+              <span class="draft-meta">上次编辑 2小时前</span>
+            </div>
+            <span class="draft-status draft">草稿</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-header" style="margin-top:var(--s4);">
+        <span class="section-title">快速创建</span>
+      </div>
+      <div style="display:flex;gap:var(--s3);">
+        <div class="card" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s5) var(--s4);">
+          <i data-lucide="message-circle" style="width:24px;height:24px;color:var(--secondary);"></i>
+          <span style="font-size:13px;font-weight:500;">对话型</span>
+          <span style="font-size:11px;color:var(--text-4);">聊天陪伴</span>
+        </div>
+        <div class="card" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s5) var(--s4);">
+          <i data-lucide="book-open" style="width:24px;height:24px;color:var(--primary);"></i>
+          <span style="font-size:13px;font-weight:500;">剧情型</span>
+          <span style="font-size:11px;color:var(--text-4);">互动故事</span>
+        </div>
+        <div class="card" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s5) var(--s4);">
+          <i data-lucide="brain" style="width:24px;height:24px;color:var(--error);"></i>
+          <span style="font-size:13px;font-weight:500;">工具型</span>
+          <span style="font-size:11px;color:var(--text-4);">效率助手</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Tab: 素材库 ═══ -->
+    <div class="tab-page" id="page-assets">
+
+      <!-- Upload -->
+      <div class="upload-area">
+        <i data-lucide="upload" style="width:24px;height:24px;"></i>
+        <span class="upload-label">上传素材</span>
+        <span class="upload-hint">支持图片、音频格式</span>
+      </div>
+
+      <!-- Asset Filter -->
+      <div class="asset-tabs">
+        <button class="asset-tab active" onclick="switchAssetTab(this)">全部</button>
+        <button class="asset-tab" onclick="switchAssetTab(this)">头像</button>
+        <button class="asset-tab" onclick="switchAssetTab(this)">背景</button>
+        <button class="asset-tab" onclick="switchAssetTab(this)">声音</button>
+        <button class="asset-tab" onclick="switchAssetTab(this)">模板</button>
+      </div>
+
+      <!-- Asset Grid -->
+      <div class="asset-grid">
+        <div class="asset-card" onclick="location.href='asset_detail.html'">
+          <div class="asset-thumb"><i data-lucide="image" style="width:32px;height:32px;"></i></div>
+          <div class="asset-card-info">
+            <div class="asset-card-name">少女头像 01</div>
+            <div class="asset-card-meta">512 × 512 · 245KB</div>
+          </div>
+        </div>
+        <div class="asset-card" onclick="location.href='asset_detail.html'">
+          <div class="asset-thumb"><i data-lucide="image" style="width:32px;height:32px;"></i></div>
+          <div class="asset-card-info">
+            <div class="asset-card-name">奇幻背景</div>
+            <div class="asset-card-meta">1024 × 768 · 1.2MB</div>
+          </div>
+        </div>
+        <div class="asset-card" onclick="location.href='asset_detail.html'">
+          <div class="asset-thumb"><i data-lucide="mic" style="width:32px;height:32px;"></i></div>
+          <div class="asset-card-info">
+            <div class="asset-card-name">温柔女声</div>
+            <div class="asset-card-meta">音频 · 15s</div>
+          </div>
+        </div>
+        <div class="asset-card" onclick="location.href='asset_detail.html'">
+          <div class="asset-thumb"><i data-lucide="image" style="width:32px;height:32px;"></i></div>
+          <div class="asset-card-info">
+            <div class="asset-card-name">赛博朋克头像</div>
+            <div class="asset-card-meta">512 × 512 · 380KB</div>
+          </div>
+        </div>
+        <div class="asset-card" onclick="location.href='asset_detail.html'">
+          <div class="asset-thumb"><i data-lucide="file-text" style="width:32px;height:32px;"></i></div>
+          <div class="asset-card-info">
+            <div class="asset-card-name">人设模板-治愈</div>
+            <div class="asset-card-meta">模板 · 1.2K 使用</div>
+          </div>
+        </div>
+        <div class="asset-card" onclick="location.href='asset_detail.html'">
+          <div class="asset-thumb"><i data-lucide="mic" style="width:32px;height:32px;"></i></div>
+          <div class="asset-card-info">
+            <div class="asset-card-name">磁性男声</div>
+            <div class="asset-card-meta">音频 · 12s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Tab: 灵感 ═══ -->
+    <div class="tab-page" id="page-inspire">
+
+      <!-- Trending Tags -->
+      <div class="trending-tags">
+        <button class="trending-tag active">推荐</button>
+        <button class="trending-tag" onclick="this.parentElement.querySelector('.active').classList.remove('active');this.classList.add('active')">恋爱</button>
+        <button class="trending-tag" onclick="this.parentElement.querySelector('.active').classList.remove('active');this.classList.add('active')">冒险</button>
+        <button class="trending-tag" onclick="this.parentElement.querySelector('.active').classList.remove('active');this.classList.add('active')">治愈</button>
+        <button class="trending-tag" onclick="this.parentElement.querySelector('.active').classList.remove('active');this.classList.add('active')">悬疑</button>
+        <button class="trending-tag" onclick="this.parentElement.querySelector('.active').classList.remove('active');this.classList.add('active')">古风</button>
+        <button class="trending-tag" onclick="this.parentElement.querySelector('.active').classList.remove('active');this.classList.add('active')">科幻</button>
+      </div>
+
+      <!-- Inspire Cards -->
+      <div class="inspire-card" onclick="location.href='inspire_detail.html'">
+        <div class="inspire-cover">
+          <i data-lucide="image" style="width:36px;height:36px;"></i>
+          <span class="inspire-tag">热门</span>
+        </div>
+        <div class="inspire-body">
+          <div class="inspire-title">如何让你的智能体更有个性？</div>
+          <div class="inspire-desc">从角色设定、说话风格到情感表达，分享 5 个让智能体人设更鲜活的技巧，告别千篇一律的 AI 对话体验。</div>
+        </div>
+        <div class="inspire-footer">
+          <div class="inspire-author">
+            <div class="inspire-author-avatar"></div>
+            星野官方
+          </div>
+          <div class="inspire-actions">
+            <button class="inspire-action"><i data-lucide="thumbs-up" style="width:16px;height:16px;"></i> 2.3K</button>
+            <button class="inspire-action"><i data-lucide="bookmark" style="width:16px;height:16px;"></i> 856</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspire-card" onclick="location.href='inspire_detail.html'">
+        <div class="inspire-cover">
+          <i data-lucide="image" style="width:36px;height:36px;"></i>
+          <span class="inspire-tag">教程</span>
+        </div>
+        <div class="inspire-body">
+          <div class="inspire-title">开场白设计指南：第一句话就抓住用户</div>
+          <div class="inspire-desc">好的开场白决定了用户是否会继续对话。本文整理了 10 种经典开场白模式和实战案例。</div>
+        </div>
+        <div class="inspire-footer">
+          <div class="inspire-author">
+            <div class="inspire-author-avatar"></div>
+            创作者小助手
+          </div>
+          <div class="inspire-actions">
+            <button class="inspire-action"><i data-lucide="thumbs-up" style="width:16px;height:16px;"></i> 1.8K</button>
+            <button class="inspire-action"><i data-lucide="bookmark" style="width:16px;height:16px;"></i> 623</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspire-card" onclick="location.href='inspire_detail.html'">
+        <div class="inspire-cover">
+          <i data-lucide="image" style="width:36px;height:36px;"></i>
+          <span class="inspire-tag">精选</span>
+        </div>
+        <div class="inspire-body">
+          <div class="inspire-title">本周创作者之星：猫咪心理师</div>
+          <div class="inspire-desc">一只会倾听的猫咪，用温暖的方式帮助你理清情绪。来看看创作者是如何设计这个治愈系角色的。</div>
+        </div>
+        <div class="inspire-footer">
+          <div class="inspire-author">
+            <div class="inspire-author-avatar"></div>
+            喵小鱼
+          </div>
+          <div class="inspire-actions">
+            <button class="inspire-action"><i data-lucide="thumbs-up" style="width:16px;height:16px;"></i> 956</button>
+            <button class="inspire-action"><i data-lucide="bookmark" style="width:16px;height:16px;"></i> 412</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('create', this)">
+      <i data-lucide="pencil" style="width:24px;height:24px;" class="nav-icon"></i>
+      <span>创作</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('assets', this)">
+      <i data-lucide="folder-open" style="width:24px;height:24px;" class="nav-icon"></i>
+      <span>素材库</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('inspire', this)">
+      <i data-lucide="lightbulb" style="width:24px;height:24px;" class="nav-icon"></i>
+      <span>灵感</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  function switchTab(name, el) {
+    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    el.classList.add('active');
+
+    // Re-render icons for newly visible tab
+    lucide.createIcons();
+  }
+
+  function switchAssetTab(el) {
+    document.querySelectorAll('.asset-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

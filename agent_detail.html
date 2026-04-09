@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>猫咪心理师 - 星野</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --surface:#121214;--surface-dim:#1C1D20;--surface-container:#282A2E;
+    --text-1:rgba(255,255,255,0.9);--text-2:rgba(255,255,255,0.75);--text-3:rgba(255,255,255,0.6);--text-4:rgba(255,255,255,0.5);--text-5:rgba(255,255,255,0.35);
+    --primary:#FFD980;--primary-text:#161823;--secondary:#2EA7FF;--error:#F55762;
+    --divider:rgba(255,255,255,0.06);
+    --s0:2px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;
+    --ease-standard:cubic-bezier(0.2,0,0,1);
+  }
+  body{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;background:#000;color:var(--text-1);-webkit-font-smoothing:antialiased}
+  .phone{width:390px;height:844px;margin:0 auto;background:var(--surface);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .topbar{flex-shrink:0;background:var(--surface);z-index:100}
+  .status-bar{height:54px;display:flex;align-items:flex-end;padding:0 var(--s4) var(--s2)}
+  .status-bar-time{font-size:16px;font-weight:500}
+  .nav-bar{height:44px;display:flex;align-items:center;padding:0 var(--s4);position:relative;justify-content:space-between}
+  .nav-back{width:24px;height:24px;background:none;border:none;color:var(--text-1);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+  .nav-title{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:500;white-space:nowrap}
+  .nav-right{display:flex;gap:var(--s4)}
+  .nav-right button{background:none;border:none;color:var(--text-1);cursor:pointer;padding:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+
+  .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+  /* ── Profile Header ── */
+  .profile-header{display:flex;flex-direction:column;align-items:center;padding:var(--s6) var(--s4) var(--s5)}
+  .profile-avatar{width:80px;height:80px;border-radius:var(--s3);background:var(--surface-dim);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:var(--s3)}
+  .profile-name{font-size:18px;font-weight:500;margin-bottom:var(--s0)}
+  .profile-status-row{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+  .profile-badge{font-size:11px;padding:var(--s1) var(--s2);border-radius:var(--s1);background:rgba(255,217,128,0.1);color:var(--primary)}
+  .profile-date{font-size:12px;color:var(--text-4)}
+  .profile-desc{font-size:13px;color:var(--text-3);text-align:center;padding:0 var(--s7);line-height:1.6}
+
+  /* ── Stats Grid ── */
+  .stats-grid{display:flex;gap:var(--s2);padding:0 var(--s4);margin-bottom:var(--s4)}
+  .stat-item{flex:1;background:var(--surface-dim);border-radius:var(--s3);padding:var(--s4);display:flex;flex-direction:column;align-items:center;gap:var(--s0)}
+  .stat-num{font-family:"Outfit",sans-serif;font-size:22px;font-weight:500}
+  .stat-label{font-size:11px;color:var(--text-4)}
+
+  /* ── Chart Area ── */
+  .chart-section{padding:0 var(--s4);margin-bottom:var(--s3)}
+  .chart-card{background:var(--surface-dim);border-radius:var(--s3);padding:var(--s4)}
+  .chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s4)}
+  .chart-title{font-size:14px;font-weight:500}
+  .chart-period{display:flex;gap:var(--s1)}
+  .chart-period button{height:24px;padding:0 var(--s2);border-radius:var(--s3);border:none;background:transparent;color:var(--text-4);font-family:inherit;font-size:11px;cursor:pointer}
+  .chart-period button.active{background:rgba(255,255,255,0.9);color:var(--primary-text)}
+  .chart-bars{display:flex;align-items:flex-end;gap:var(--s1);height:100px}
+  .chart-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--s1)}
+  .chart-bar{width:100%;border-radius:var(--s1) var(--s1) 0 0;background:var(--primary);opacity:0.6;transition:opacity 200ms}
+  .chart-bar:hover{opacity:1}
+  .chart-day{font-size:10px;color:var(--text-5)}
+
+  /* ── Action Cards ── */
+  .actions-section{padding:0 var(--s4);margin-bottom:var(--s3)}
+  .action-card{background:var(--surface-dim);border-radius:var(--s3);overflow:hidden}
+  .action-item{display:flex;align-items:center;padding:var(--s4);gap:var(--s3);cursor:pointer;transition:opacity 200ms var(--ease-standard)}
+  .action-item:active{opacity:0.7}
+  .action-icon{width:36px;height:36px;border-radius:var(--s2);background:var(--surface-container);display:flex;align-items:center;justify-content:center;color:var(--text-2);flex-shrink:0}
+  .action-text{flex:1;display:flex;flex-direction:column;gap:var(--s0)}
+  .action-name{font-size:14px;font-weight:500}
+  .action-desc{font-size:12px;color:var(--text-4)}
+  .action-arrow{color:var(--text-5)}
+  .action-divider{height:0.5px;background:var(--divider);margin:0 var(--s4)}
+
+  /* ── Bottom Buttons ── */
+  .bottom-actions{padding:var(--s4);padding-bottom:var(--s7);display:flex;gap:var(--s3)}
+  .btn{flex:1;height:44px;border-radius:22px;border:none;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--s2);transition:opacity 200ms var(--ease-standard)}
+  .btn:active{opacity:0.8}
+  .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text-1)}
+  .btn-filled{background:var(--primary);color:var(--primary-text)}
+
+  @media(max-width:390px){.phone{width:100%;height:100vh}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <div class="status-bar"><span class="status-bar-time">9:41</span></div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="location.href='my_agents.html'"><i data-lucide="chevron-left" style="width:24px;height:24px;"></i></button>
+      <span class="nav-title">智能体详情</span>
+      <div class="nav-right">
+        <button><i data-lucide="share-2" style="width:24px;height:24px;"></i></button>
+        <button><i data-lucide="ellipsis" style="width:24px;height:24px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Profile -->
+    <div class="profile-header">
+      <div class="profile-avatar">🐱</div>
+      <span class="profile-name">猫咪心理师</span>
+      <div class="profile-status-row">
+        <span class="profile-badge">已发布</span>
+        <span class="profile-date">创建于 2025-03-12</span>
+      </div>
+      <span class="profile-desc">一只会倾听的猫咪，用温暖的方式帮助你理清情绪和烦恼</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">856</span>
+        <span class="stat-label">总对话</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">182</span>
+        <span class="stat-label">收藏</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">64</span>
+        <span class="stat-label">分享</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4.8</span>
+        <span class="stat-label">评分</span>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-section">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">对话趋势</span>
+          <div class="chart-period">
+            <button class="active" onclick="chartPeriod(this)">7天</button>
+            <button onclick="chartPeriod(this)">30天</button>
+          </div>
+        </div>
+        <div class="chart-bars">
+          <div class="chart-bar-col"><div class="chart-bar" style="height:45%"></div><span class="chart-day">一</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:62%"></div><span class="chart-day">二</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:38%"></div><span class="chart-day">三</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:80%"></div><span class="chart-day">四</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:55%"></div><span class="chart-day">五</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:92%"></div><span class="chart-day">六</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:70%"></div><span class="chart-day">日</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <div class="action-card">
+        <div class="action-item" onclick="location.href='create_agent.html'">
+          <div class="action-icon"><i data-lucide="pencil" style="width:20px;height:20px;"></i></div>
+          <div class="action-text">
+            <span class="action-name">编辑人设</span>
+            <span class="action-desc">修改智能体的性格和设定</span>
+          </div>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;" class="action-arrow"></i>
+        </div>
+        <div class="action-divider"></div>
+        <div class="action-item">
+          <div class="action-icon"><i data-lucide="mic" style="width:20px;height:20px;"></i></div>
+          <div class="action-text">
+            <span class="action-name">声音设置</span>
+            <span class="action-desc">当前：温柔女声</span>
+          </div>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;" class="action-arrow"></i>
+        </div>
+        <div class="action-divider"></div>
+        <div class="action-item">
+          <div class="action-icon"><i data-lucide="image" style="width:20px;height:20px;"></i></div>
+          <div class="action-text">
+            <span class="action-name">更换头像</span>
+            <span class="action-desc">上传或选择新头像</span>
+          </div>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;" class="action-arrow"></i>
+        </div>
+        <div class="action-divider"></div>
+        <div class="action-item">
+          <div class="action-icon"><i data-lucide="eye" style="width:20px;height:20px;"></i></div>
+          <div class="action-text">
+            <span class="action-name">可见性</span>
+            <span class="action-desc">当前：公开</span>
+          </div>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;" class="action-arrow"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="bottom-actions">
+      <button class="btn btn-outline"><i data-lucide="message-circle" style="width:20px;height:20px;"></i>测试对话</button>
+      <button class="btn btn-filled"><i data-lucide="share-2" style="width:20px;height:20px;"></i>分享</button>
+    </div>
+  </div>
+</div>
+<script>
+  lucide.createIcons();
+  function chartPeriod(el){document.querySelectorAll('.chart-period button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+</script>
+</body>
+</html>

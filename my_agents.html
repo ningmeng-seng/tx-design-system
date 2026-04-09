@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>我的智能体 - 星野</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --surface:#121214;--surface-dim:#1C1D20;--surface-container:#282A2E;
+    --text-1:rgba(255,255,255,0.9);--text-2:rgba(255,255,255,0.75);--text-3:rgba(255,255,255,0.6);--text-4:rgba(255,255,255,0.5);--text-5:rgba(255,255,255,0.35);
+    --primary:#FFD980;--primary-text:#161823;--secondary:#2EA7FF;--error:#F55762;
+    --divider:rgba(255,255,255,0.06);
+    --s0:2px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;
+    --ease-standard:cubic-bezier(0.2,0,0,1);
+  }
+  body{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;background:#000;color:var(--text-1);-webkit-font-smoothing:antialiased}
+
+  .phone{width:390px;height:844px;margin:0 auto;background:var(--surface);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .topbar{flex-shrink:0;background:var(--surface);z-index:100}
+  .status-bar{height:54px;display:flex;align-items:flex-end;padding:0 var(--s4) var(--s2)}
+  .status-bar-time{font-size:16px;font-weight:500}
+  .nav-bar{height:44px;display:flex;align-items:center;padding:0 var(--s4);position:relative}
+  .nav-back{width:24px;height:24px;background:none;border:none;color:var(--text-1);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+  .nav-title{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:500;white-space:nowrap}
+
+  .content{flex:1;overflow-y:auto;padding:var(--s4);-webkit-overflow-scrolling:touch}
+
+  /* ── Filter Tabs ── */
+  .filter-tabs{display:flex;gap:var(--s2);margin-bottom:var(--s4)}
+  .filter-tab{height:28px;padding:0 var(--s3);border-radius:14px;border:none;background:var(--surface-dim);color:var(--text-3);font-family:inherit;font-size:12px;cursor:pointer;transition:all 200ms var(--ease-standard)}
+  .filter-tab.active{background:rgba(255,255,255,0.9);color:var(--primary-text);font-weight:500}
+
+  /* ── Agent Card ── */
+  .agent-card{background:var(--surface-dim);border-radius:var(--s3);padding:var(--s4);margin-bottom:var(--s3);cursor:pointer;transition:opacity 200ms var(--ease-standard)}
+  .agent-card:active{opacity:0.7}
+  .agent-top{display:flex;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}
+  .agent-avatar{width:48px;height:48px;border-radius:var(--s2);background:var(--surface-container);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .agent-info{flex:1;display:flex;flex-direction:column;gap:var(--s0)}
+  .agent-name{font-size:14px;font-weight:500}
+  .agent-desc{font-size:12px;color:var(--text-3);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .agent-status{font-size:11px;padding:var(--s1) var(--s2);border-radius:var(--s1);flex-shrink:0}
+  .agent-status.published{background:rgba(255,217,128,0.1);color:var(--primary)}
+  .agent-status.draft{background:var(--surface-container);color:var(--text-3)}
+  .agent-stats{display:flex;gap:var(--s4)}
+  .agent-stat{display:flex;align-items:center;gap:var(--s1);font-size:12px;color:var(--text-4)}
+
+  /* ── FAB ── */
+  .fab{position:absolute;bottom:40px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--primary-text);box-shadow:0 4px 16px rgba(255,217,128,0.3);transition:opacity 200ms var(--ease-standard)}
+  .fab:active{opacity:0.8}
+
+  @media(max-width:390px){.phone{width:100%;height:100vh}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <div class="status-bar"><span class="status-bar-time">9:41</span></div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="location.href='creation_center.html'"><i data-lucide="chevron-left" style="width:24px;height:24px;"></i></button>
+      <span class="nav-title">我的智能体</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterTab(this)">全部</button>
+      <button class="filter-tab" onclick="filterTab(this)">已发布</button>
+      <button class="filter-tab" onclick="filterTab(this)">草稿</button>
+    </div>
+
+    <div class="agent-card" onclick="location.href='agent_detail.html'">
+      <div class="agent-top">
+        <div class="agent-avatar">🐱</div>
+        <div class="agent-info">
+          <span class="agent-name">猫咪心理师</span>
+          <span class="agent-desc">一只会倾听的猫咪，用温暖的方式帮助你理清情绪</span>
+        </div>
+        <span class="agent-status published">已发布</span>
+      </div>
+      <div class="agent-stats">
+        <span class="agent-stat"><i data-lucide="message-circle" style="width:16px;height:16px;"></i> 856</span>
+        <span class="agent-stat"><i data-lucide="bookmark" style="width:16px;height:16px;"></i> 182</span>
+        <span class="agent-stat"><i data-lucide="share-2" style="width:16px;height:16px;"></i> 64</span>
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="location.href='agent_detail.html'">
+      <div class="agent-top">
+        <div class="agent-avatar">🧙</div>
+        <div class="agent-info">
+          <span class="agent-name">奇幻世界向导</span>
+          <span class="agent-desc">带你探索无尽的奇幻世界，每次冒险都不同</span>
+        </div>
+        <span class="agent-status published">已发布</span>
+      </div>
+      <div class="agent-stats">
+        <span class="agent-stat"><i data-lucide="message-circle" style="width:16px;height:16px;"></i> 324</span>
+        <span class="agent-stat"><i data-lucide="bookmark" style="width:16px;height:16px;"></i> 97</span>
+        <span class="agent-stat"><i data-lucide="share-2" style="width:16px;height:16px;"></i> 31</span>
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="location.href='agent_detail.html'">
+      <div class="agent-top">
+        <div class="agent-avatar">📝</div>
+        <div class="agent-info">
+          <span class="agent-name">文案灵感助手</span>
+          <span class="agent-desc">帮你快速产出创意文案</span>
+        </div>
+        <span class="agent-status draft">草稿</span>
+      </div>
+      <div class="agent-stats">
+        <span class="agent-stat" style="color:var(--text-5);">上次编辑 2小时前</span>
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="location.href='agent_detail.html'">
+      <div class="agent-top">
+        <div class="agent-avatar">🎵</div>
+        <div class="agent-info">
+          <span class="agent-name">音乐推荐官</span>
+          <span class="agent-desc">根据你的心情推荐最合适的音乐</span>
+        </div>
+        <span class="agent-status published">已发布</span>
+      </div>
+      <div class="agent-stats">
+        <span class="agent-stat"><i data-lucide="message-circle" style="width:16px;height:16px;"></i> 1.2K</span>
+        <span class="agent-stat"><i data-lucide="bookmark" style="width:16px;height:16px;"></i> 356</span>
+        <span class="agent-stat"><i data-lucide="share-2" style="width:16px;height:16px;"></i> 89</span>
+      </div>
+    </div>
+
+    <div class="agent-card">
+      <div class="agent-top">
+        <div class="agent-avatar">🏋️</div>
+        <div class="agent-info">
+          <span class="agent-name">健身教练 Max</span>
+          <span class="agent-desc">定制训练计划，科学健身指导</span>
+        </div>
+        <span class="agent-status draft">草稿</span>
+      </div>
+      <div class="agent-stats">
+        <span class="agent-stat" style="color:var(--text-5);">上次编辑 昨天</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" onclick="location.href='create_agent.html'">
+    <i data-lucide="plus" style="width:24px;height:24px;"></i>
+  </button>
+</div>
+<script>
+  lucide.createIcons();
+  function filterTab(el){document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+</script>
+</body>
+</html>

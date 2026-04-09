@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>素材详情 - 星野</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --surface:#121214;--surface-dim:#1C1D20;--surface-container:#282A2E;
+    --text-1:rgba(255,255,255,0.9);--text-2:rgba(255,255,255,0.75);--text-3:rgba(255,255,255,0.6);--text-4:rgba(255,255,255,0.5);--text-5:rgba(255,255,255,0.35);
+    --primary:#FFD980;--primary-text:#161823;--secondary:#2EA7FF;--error:#F55762;
+    --divider:rgba(255,255,255,0.06);
+    --s0:2px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;
+    --ease-standard:cubic-bezier(0.2,0,0,1);
+  }
+  body{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;background:#000;color:var(--text-1);-webkit-font-smoothing:antialiased}
+  .phone{width:390px;height:844px;margin:0 auto;background:var(--surface);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .topbar{flex-shrink:0;background:var(--surface);z-index:100}
+  .status-bar{height:54px;display:flex;align-items:flex-end;padding:0 var(--s4) var(--s2)}
+  .status-bar-time{font-size:16px;font-weight:500}
+  .nav-bar{height:44px;display:flex;align-items:center;padding:0 var(--s4);position:relative;justify-content:space-between}
+  .nav-back{width:24px;height:24px;background:none;border:none;color:var(--text-1);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+  .nav-title{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:500;white-space:nowrap}
+  .nav-right button{background:none;border:none;color:var(--text-1);cursor:pointer;padding:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+
+  .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+  /* ── Preview ── */
+  .preview-area{width:100%;aspect-ratio:1;background:var(--surface-dim);display:flex;align-items:center;justify-content:center;color:var(--text-4)}
+
+  /* ── Info Section ── */
+  .info-section{padding:var(--s4)}
+  .info-card{background:var(--surface-dim);border-radius:var(--s3);padding:var(--s4);margin-bottom:var(--s3)}
+  .info-title{font-size:18px;font-weight:500;margin-bottom:var(--s2)}
+  .info-row{display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0}
+  .info-label{font-size:13px;color:var(--text-3)}
+  .info-value{font-size:13px;color:var(--text-1)}
+
+  .info-divider{height:0.5px;background:var(--divider)}
+
+  /* ── Tags ── */
+  .info-tags{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+  .info-tag{height:24px;padding:0 var(--s2);border-radius:var(--s3);background:var(--surface-container);font-size:11px;color:var(--text-3);display:flex;align-items:center}
+
+  /* ── Usage Info ── */
+  .usage-card{background:var(--surface-dim);border-radius:var(--s3);padding:var(--s4)}
+  .usage-title{font-size:14px;font-weight:500;margin-bottom:var(--s3)}
+  .usage-agents{display:flex;gap:var(--s2)}
+  .usage-agent{display:flex;flex-direction:column;align-items:center;gap:var(--s1);cursor:pointer}
+  .usage-agent-avatar{width:40px;height:40px;border-radius:var(--s2);background:var(--surface-container);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .usage-agent-name{font-size:10px;color:var(--text-4);max-width:48px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ── Bottom ── */
+  .bottom-bar{flex-shrink:0;padding:var(--s3) var(--s4);padding-bottom:32px;background:var(--surface);display:flex;gap:var(--s3)}
+  .btn{flex:1;height:44px;border-radius:22px;border:none;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--s2);transition:opacity 200ms var(--ease-standard)}
+  .btn:active{opacity:0.8}
+  .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text-1)}
+  .btn-filled{background:var(--primary);color:var(--primary-text)}
+  .btn-danger{background:transparent;border:1px solid rgba(245,87,98,0.3);color:var(--error)}
+
+  @media(max-width:390px){.phone{width:100%;height:100vh}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <div class="status-bar"><span class="status-bar-time">9:41</span></div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="location.href='creation_center.html'"><i data-lucide="chevron-left" style="width:24px;height:24px;"></i></button>
+      <span class="nav-title">素材详情</span>
+      <div class="nav-right">
+        <button><i data-lucide="ellipsis" style="width:24px;height:24px;"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Preview -->
+    <div class="preview-area">
+      <i data-lucide="image" style="width:56px;height:56px;"></i>
+    </div>
+
+    <div class="info-section">
+      <!-- Basic Info -->
+      <div class="info-card">
+        <div class="info-title">少女头像 01</div>
+        <div class="info-row">
+          <span class="info-label">类型</span>
+          <span class="info-value">头像</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <span class="info-label">尺寸</span>
+          <span class="info-value">512 × 512 px</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <span class="info-label">大小</span>
+          <span class="info-value">245 KB</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <span class="info-label">格式</span>
+          <span class="info-value">PNG</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <span class="info-label">上传时间</span>
+          <span class="info-value">2025-04-01</span>
+        </div>
+        <div class="info-tags">
+          <span class="info-tag">头像</span>
+          <span class="info-tag">少女</span>
+          <span class="info-tag">二次元</span>
+        </div>
+      </div>
+
+      <!-- Used By -->
+      <div class="usage-card">
+        <div class="usage-title">使用中的智能体</div>
+        <div class="usage-agents">
+          <div class="usage-agent">
+            <div class="usage-agent-avatar">🐱</div>
+            <span class="usage-agent-name">猫咪心理师</span>
+          </div>
+          <div class="usage-agent">
+            <div class="usage-agent-avatar">🧙</div>
+            <span class="usage-agent-name">奇幻向导</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="bottom-bar">
+    <button class="btn btn-danger"><i data-lucide="trash-2" style="width:20px;height:20px;"></i>删除</button>
+    <button class="btn btn-filled"><i data-lucide="check" style="width:20px;height:20px;"></i>使用素材</button>
+  </div>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

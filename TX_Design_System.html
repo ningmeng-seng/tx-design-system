@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TX Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sidebar-w: 220px;
+  --bg: #121214;
+  --bg-elevated: #18191c;
+  --bg-card: #1e1f23;
+  --bg-card-hover: #2a2b30;
+  --bg-tertiary: #1e1f23;
+  --text-primary: #f0f0f2;
+  --text-secondary: #b8b8be;
+  --text-tertiary: #a0a0a8;
+  --accent: #4dacff;
+  --accent-dim: rgba(77,172,255,.14);
+  --green: #42d97a;
+  --orange: #ffb340;
+  --pink: #ff5274;
+  --border: rgba(255,255,255,.08);
+  --border-strong: rgba(255,255,255,.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --mono: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: -apple-system, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+::selection { background: var(--accent); color: #fff; }
+
+/* ── Sidebar ── */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg-elevated);
+  padding: 28px 0;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex; flex-direction: column;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+.sidebar-logo {
+  padding: 0 20px 24px;
+  margin-bottom: 8px;
+}
+.sidebar-logo h1 {
+  font-size: 20px; font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: .5px;
+}
+.sidebar-logo p {
+  font-size: 10px; color: var(--text-tertiary);
+  margin-top: 2px; text-transform: uppercase;
+  letter-spacing: 3px; font-weight: 500;
+}
+.nav-group { padding: 4px 0; }
+.nav-group-title {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-tertiary);
+  padding: 16px 20px 6px; font-weight: 600;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 20px;
+  font-size: 13px; color: var(--text-secondary);
+  text-decoration: none;
+  transition: all .2s ease;
+  cursor: pointer;
+  margin: 1px 8px;
+  border-radius: var(--radius-xs);
+}
+.nav-item:hover {
+  background: rgba(255,255,255,.04);
+  color: var(--text-primary);
+}
+.nav-item.active {
+  background: rgba(255,255,255,0.9);
+  color: #161823;
+  font-weight: 500;
+}
+.nav-item .icon {
+  font-size: 13px; width: 18px; text-align: center;
+  opacity: .5;
+}
+.nav-item.active .icon { opacity: 1; color: #161823; }
+.nav-item .badge {
+  margin-left: auto;
+  font-size: 9px; font-weight: 500;
+  background: rgba(255,255,255,.04);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: .5px;
+}
+
+/* ── Main ── */
+.main {
+  margin-left: var(--sidebar-w);
+  padding: 56px 64px 120px;
+  max-width: 1100px;
+}
+.page-header { margin-bottom: 56px; }
+.page-header h2 {
+  font-size: 36px; font-weight: 700;
+  letter-spacing: -.5px;
+  margin-bottom: 10px;
+}
+.page-header p {
+  font-size: 15px; color: var(--text-secondary);
+  max-width: 560px; line-height: 1.7;
+  font-weight: 400;
+}
+
+/* ── Section ── */
+.section { margin-bottom: 72px; }
+.section-title {
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: inline-flex;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 7px 18px;
+  border-radius: 7px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--text-secondary);
+  border: none; background: none;
+  font-family: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active {
+  background: rgba(255,255,255,0.9);
+  color: #161823;
+}
+
+/* ── Cards ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: all .25s ease;
+}
+.card:hover {
+  background: var(--bg-card-hover);
+}
+.card-font {
+  font-size: 22px; font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+.card-meta {
+  font-size: 12px; color: var(--text-tertiary);
+  line-height: 2;
+}
+.tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  letter-spacing: .5px;
+  margin-bottom: 14px;
+}
+.tag-cn { background: rgba(48,209,88,.1); color: var(--green); }
+.tag-global { background: var(--accent-dim); color: var(--accent); }
+.tag-number { background: rgba(255,159,10,.1); color: var(--orange); }
+
+/* ── Outfit Showcase ── */
+.outfit-showcase {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 40px;
+}
+.outfit-numbers {
+  font-family: "Outfit", sans-serif;
+  font-size: 52px; font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 6px;
+  margin-bottom: 28px;
+  opacity: .9;
+}
+.outfit-samples {
+  display: flex; gap: 40px; flex-wrap: wrap;
+  padding-top: 28px;
+  margin-top: 28px;
+  border-top: 1px solid rgba(255,255,255,.04);
+}
+.outfit-sample { text-align: center; }
+.outfit-sample .num {
+  font-family: "Outfit", sans-serif;
+  font-size: 28px;
+  color: var(--text-primary);
+}
+.outfit-sample .lbl {
+  font-size: 10px; color: var(--text-tertiary);
+  margin-top: 6px; letter-spacing: .5px;
+}
+
+/* ── Type Scale ── */
+.scale-body {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 8px 0;
+}
+.scale-category-label {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--text-tertiary);
+  font-weight: 600;
+  padding: 24px 28px 10px;
+}
+.scale-category-label:first-child { padding-top: 16px; }
+.scale-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px;
+  transition: background .15s;
+  gap: 24px;
+}
+.scale-row:hover { background: rgba(255,255,255,.02); }
+.scale-name {
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.scale-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  display: flex; gap: 6px; flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.scale-meta span {
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.scale-meta span:first-child { color: var(--accent); }
+
+/* ── Weight Comparison ── */
+.weight-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.weight-box {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.weight-box .wlabel {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-tertiary);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 500;
+}
+.weight-box .wlabel .dot { width: 6px; height: 6px; border-radius: 50%; }
+.weight-box .sample-line { margin-bottom: 28px; }
+.weight-box .sample-text { color: var(--text-primary); line-height: 1.2; }
+.weight-box .sample-meta {
+  font-family: var(--mono);
+  font-size: 10px; color: var(--text-tertiary);
+  margin-top: 8px;
+}
+
+/* ── Rule Cards ── */
+.rule-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.rule-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.rule-card .label {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--text-tertiary);
+  margin-bottom: 12px; font-weight: 500;
+}
+.rule-card .value {
+  font-size: 32px; font-weight: 700;
+  color: var(--text-primary);
+  font-family: "Outfit", sans-serif;
+}
+.rule-card .desc {
+  font-size: 12px; color: var(--text-tertiary);
+  margin-top: 10px; line-height: 1.6;
+}
+
+/* ── Line Height Table ── */
+.lh-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 13px;
+}
+.lh-table th, .lh-table td {
+  padding: 14px 24px;
+  text-align: left;
+}
+.lh-table th {
+  background: rgba(255,255,255,.02);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-tertiary);
+}
+.lh-table .sep td {
+  background: rgba(255,255,255,.015);
+  padding: 3px;
+}
+.lh-table .token {
+  font-family: var(--mono);
+  font-size: 12px; color: var(--accent);
+}
+.lh-table td:nth-child(3) strong { color: var(--text-primary); }
+.lh-table td:nth-child(3) span { color: var(--text-tertiary); }
+
+/* ── Token Block ── */
+.token-pattern {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--bg-card);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-xs);
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.token-block {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28px;
+  overflow-x: auto;
+}
+.token-block code {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 2.2;
+  color: var(--text-secondary);
+}
+.token-block .comment { color: var(--text-tertiary); }
+.token-block .prop { color: var(--accent); }
+.token-block .val { color: var(--green); }
+.token-block .unit { color: var(--orange); }
+
+/* ── Placeholder ── */
+.placeholder {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 80px 32px;
+  text-align: center;
+}
+.placeholder .icon {
+  font-size: 32px; margin-bottom: 16px;
+  opacity: .3;
+}
+.placeholder h3 {
+  font-size: 15px; font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+.placeholder p { font-size: 13px; color: var(--text-tertiary); }
+
+/* ── Scroll ── */
+.section-anchor { scroll-margin-top: 32px; }
+
+/* ── Interaction Rules ── */
+.rule-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.rule-table th, .rule-table td {
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.rule-table tr:last-child td { border-bottom: none; }
+.rule-table th {
+  background: rgba(255,255,255,.02);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-tertiary);
+}
+.rule-table td { color: var(--text-secondary); }
+.rule-table td code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.rule-table td .cond { color: var(--text-tertiary); font-size: 12px; }
+.rule-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.7;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+}
+.rule-desc strong { color: var(--text-primary); font-weight: 500; }
+.sub-section { margin-bottom: 48px; }
+.sub-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.sub-section-subtitle {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+.lang-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.lang-col-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.flow-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 2.2;
+  color: var(--text-secondary);
+  overflow-x: auto;
+  white-space: pre;
+}
+.flow-card .q { color: var(--accent); }
+.flow-card .a { color: var(--green); }
+.flow-card .arr { color: var(--text-tertiary); }
+.diff-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 13px;
+}
+.diff-table th, .diff-table td {
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.diff-table tr:last-child td { border-bottom: none; }
+.diff-table th {
+  background: rgba(255,255,255,.02);
+  font-weight: 600; font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-tertiary);
+}
+.diff-table td:first-child { color: var(--text-tertiary); font-size: 12px; }
+.diff-table td code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--green);
+}
+
+/* ── Component Spec ── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.comp-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.comp-card h4 {
+  font-size: 16px; font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+.comp-card .sub {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--text-tertiary);
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+.spec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+.spec-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-tertiary);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.spec-table td {
+  padding: 7px 0;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.spec-table tr:last-child td { border-bottom: none; }
+.spec-table td code {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.comp-note {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.variant-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 12px;
+}
+.variant-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.05);
+  color: var(--text-secondary);
+}
+.variant-tag.accent {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .comp-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Color Swatches ── */
+.color-section { margin-bottom: 48px; }
+.color-section-title {
+  font-size: 18px; font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.color-section-desc {
+  font-size: 13px; color: var(--text-tertiary);
+  margin-bottom: 20px;
+}
+.color-sub-label {
+  font-size: 12px; font-weight: 500;
+  color: var(--text-secondary);
+  margin: 20px 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.swatch-grid {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.swatch {
+  display: flex; flex-direction: column; gap: 6px;
+  width: 140px;
+}
+.swatch-block {
+  width: 140px; height: 72px;
+  border-radius: var(--radius-sm);
+  position: relative;
+}
+.swatch-block.dark-border {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+}
+.swatch-name {
+  font-size: 12px; font-weight: 500;
+  color: var(--text-primary);
+}
+.swatch-hex {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.swatch-usage {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  opacity: .7;
+}
+
+/* ── Overview / DNA ── */
+.dna-keywords {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 24px;
+}
+.dna-keyword {
+  font-size: 14px; font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.04);
+  color: var(--text-primary);
+  letter-spacing: .5px;
+}
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.strategy-item {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.strategy-item .s-label {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-tertiary);
+  font-weight: 600; margin-bottom: 10px;
+}
+.strategy-item .s-value {
+  font-size: 14px; font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.strategy-item .s-detail {
+  font-size: 12px; color: var(--text-tertiary);
+  line-height: 1.6;
+}
+.drift-list { list-style: none; counter-reset: drift; }
+.drift-list li {
+  counter-increment: drift;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.drift-list li::before {
+  content: counter(drift);
+  font-family: "Outfit", sans-serif;
+  font-size: 18px; font-weight: 600;
+  color: var(--accent);
+  opacity: .5;
+  flex-shrink: 0;
+  width: 24px; text-align: center;
+}
+.drift-list .d-title {
+  font-size: 13px; font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.drift-list .d-fix {
+  font-size: 12px; color: var(--text-tertiary);
+}
+.version-timeline { position: relative; padding-left: 24px; }
+.version-timeline::before {
+  content: '';
+  position: absolute; left: 4px; top: 6px; bottom: 6px;
+  width: 1px; background: rgba(255,255,255,.08);
+}
+.version-entry { position: relative; margin-bottom: 28px; }
+.version-entry::before {
+  content: '';
+  position: absolute; left: -24px; top: 7px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.version-entry.old::before { background: var(--text-tertiary); }
+.version-header {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 6px;
+}
+.version-tag {
+  font-family: var(--mono);
+  font-size: 13px; font-weight: 600;
+  color: var(--text-primary);
+}
+.version-date {
+  font-size: 11px; color: var(--text-tertiary);
+}
+.version-body {
+  font-size: 13px; color: var(--text-secondary);
+  line-height: 1.8;
+}
+.version-body code {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,.04);
+  margin: 72px 0;
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 32px 20px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .weight-compare { grid-template-columns: 1fr; }
+  .rule-cards { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>TX</h1>
+    <p>Design System</p>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <a class="nav-item active" href="#design-dna">
+      <span class="icon">&#9830;</span> Design DNA
+    </a>
+    <a class="nav-item" href="#changelog">
+      <span class="icon">&#9998;</span> Version History
+    </a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Foundation</div>
+    <a class="nav-item" href="#typography">
+      <span class="icon">Aa</span> Typography
+    </a>
+    <a class="nav-item" href="#colors">
+      <span class="icon">&#9679;</span> Colors
+    </a>
+    <a class="nav-item" href="#spacing">
+      <span class="icon">&#9638;</span> Spacing
+    </a>
+    <a class="nav-item" href="#iconography">
+      <span class="icon">&#9733;</span> Icon
+    </a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Components</div>
+    <a class="nav-item" href="#components">
+      <span class="icon">&#9114;</span> Components
+    </a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Patterns</div>
+    <a class="nav-item" href="#motion">
+      <span class="icon">&#9654;</span> Motion
+    </a>
+    <a class="nav-item" href="#interaction">
+      <span class="icon">#</span> Interaction
+    </a>
+    <a class="nav-item" href="#layout">
+      <span class="icon">&#9871;</span> Layout
+    </a>
+  </div>
+</nav>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- ═══ DESIGN DNA ═══ -->
+  <div id="design-dna" class="section-anchor">
+    <div class="page-header">
+      <h2>Design DNA</h2>
+      <p style="font-size:15px;line-height:2;max-width:680px;">
+        TX 追求沉浸、简约、克制的视觉表达。以纯深色为基底，通过灰阶与透明度的系统化梯度建立界面层次，减少装饰性元素对内容的干扰。品牌以金色为锚点，点到为止；交互反馈轻量不打断，让用户始终沉浸在内容体验中。
+      </p>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- ═══ VERSION HISTORY ═══ -->
+  <div id="changelog" class="section-anchor">
+    <div class="page-header">
+      <h2>Version History</h2>
+      <p>TX Design System 的演进记录，追踪每个版本新增和变更的规范模块。</p>
+    </div>
+
+    <div class="section">
+      <div class="version-timeline">
+        <div class="version-entry">
+          <div class="version-header">
+            <span class="version-tag">v1.0</span>
+            <span class="version-date">2026-04-09</span>
+          </div>
+          <div class="version-body">
+            TX Design System 第一版发布<br>
+            包含 <code>Design DNA</code> 设计基因、<code>Typography</code> 字号规范、<code>Colors</code> 颜色规范（Dark Mode）、<code>Spacing</code> 间距规范、<code>Icon</code> 图标规范、<code>Components</code> 通用组件规范（10 个）、<code>Interaction</code> 交互规范、<code>Layout</code> 多语言布局规范
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- ═══ TYPOGRAPHY ═══ -->
+  <div id="typography" class="section-anchor">
+    <div class="page-header">
+      <h2>Typography</h2>
+      <p>TX 字号规范定义了统一的文字样式体系，覆盖国内与海外两套字体方案，确保跨平台视觉一致性。</p>
+    </div>
+
+    <!-- Font Family -->
+    <div class="section">
+      <h3 class="section-title">Font Family</h3>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag tag-cn">国内 CN</span>
+          <div class="card-font" style="font-family:'PingFang SC',system-ui;">PingFang SC</div>
+          <div class="card-meta">iOS: PingFang SC<br>Android: 系统默认<br>Fallback: system-ui</div>
+        </div>
+        <div class="card">
+          <span class="tag tag-global">海外 Global</span>
+          <div class="card-font" style="font-family:'SF Pro Text',system-ui;">SF Pro Text</div>
+          <div class="card-meta">iOS: SF Pro Text<br>Android: 系统默认<br>Fallback: system-ui</div>
+        </div>
+        <div class="card">
+          <span class="tag tag-number">数字 Number</span>
+          <div class="card-font" style="font-family:'Outfit';">Outfit</div>
+          <div class="card-meta">仅强化展示场景（货币金额、关注数、订阅数等）<br>常规数字（时间、日期、排名等）用主字体<br>Weights: 400–700</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outfit -->
+    <div class="section">
+      <h3 class="section-title">Number Font</h3>
+      <div class="outfit-showcase">
+        <div class="outfit-numbers">0 1 2 3 4 5 6 7 8 9</div>
+        <div class="outfit-samples">
+          <div class="outfit-sample"><div class="num" style="font-weight:400">$12.99</div><div class="lbl">Regular</div></div>
+          <div class="outfit-sample"><div class="num" style="font-weight:500">03:42</div><div class="lbl">Medium</div></div>
+          <div class="outfit-sample"><div class="num" style="font-weight:600">1,280</div><div class="lbl">SemiBold</div></div>
+          <div class="outfit-sample"><div class="num" style="font-weight:700">#1</div><div class="lbl">Bold</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type Scale -->
+    <div class="section">
+      <h3 class="section-title">Type Scale</h3>
+      <div class="tabs">
+        <button class="tab active" data-tab="baseline" onclick="switchTab(this,'scale')">Baseline</button>
+        <button class="tab" data-tab="emphasis" onclick="switchTab(this,'scale')">Emphasis</button>
+      </div>
+      <div class="scale-body" id="scale-container"></div>
+    </div>
+
+    <!-- Weight -->
+    <div class="section">
+      <h3 class="section-title">Weight Comparison</h3>
+      <div class="weight-compare">
+        <div class="weight-box">
+          <div class="wlabel"><span class="dot" style="background:var(--text-tertiary)"></span> Baseline · Regular 400</div>
+          <div class="sample-line"><div class="sample-text" style="font-size:40px;font-weight:400;">Display Large</div><div class="sample-meta">TX/Display/Large/Baseline — 40px</div></div>
+          <div class="sample-line"><div class="sample-text" style="font-size:24px;font-weight:400;">Headline Large</div><div class="sample-meta">TX/Headline/Large/Baseline — 24px</div></div>
+          <div class="sample-line"><div class="sample-text" style="font-size:16px;font-weight:400;">Body Large — 正文内容示例</div><div class="sample-meta">TX/Body/Large/Baseline — 16px</div></div>
+          <div class="sample-line"><div class="sample-text" style="font-size:12px;font-weight:400;">Label Large — 标签</div><div class="sample-meta">TX/Label/Large/Baseline — 12px</div></div>
+        </div>
+        <div class="weight-box">
+          <div class="wlabel"><span class="dot" style="background:var(--accent)"></span> Emphasis · Medium 500</div>
+          <div class="sample-line"><div class="sample-text" style="font-size:40px;font-weight:500;">Display Large</div><div class="sample-meta">TX/Display/Large/Emphasized — 40px</div></div>
+          <div class="sample-line"><div class="sample-text" style="font-size:24px;font-weight:500;">Headline Large</div><div class="sample-meta">TX/Headline/Large/Emphasized — 24px</div></div>
+          <div class="sample-line"><div class="sample-text" style="font-size:16px;font-weight:500;">Body Large — 正文内容示例</div><div class="sample-meta">TX/Body/Large/Emphasized — 16px</div></div>
+          <div class="sample-line"><div class="sample-text" style="font-size:12px;font-weight:500;">Label Large — 标签</div><div class="sample-meta">TX/Label/Large/Emphasized — 12px</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line Height -->
+    <div class="section">
+      <h3 class="section-title">Line Height</h3>
+      <div class="rule-cards" style="margin-bottom:24px;">
+        <div class="rule-card">
+          <div class="label">Single Line</div>
+          <div class="value">auto</div>
+          <div class="desc">单行使用系统默认行高</div>
+        </div>
+        <div class="rule-card">
+          <div class="label">国内 CN</div>
+          <div class="value">&times;1.6</div>
+          <div class="desc">中文多行文本</div>
+        </div>
+        <div class="rule-card">
+          <div class="label">海外 常规</div>
+          <div class="value">&times;1.4</div>
+          <div class="desc">海外常规页面</div>
+        </div>
+        <div class="rule-card">
+          <div class="label">海外 阅读</div>
+          <div class="value">&times;1.5</div>
+          <div class="desc">长文本酌情使用</div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="lh-cn" onclick="switchTab(this,'lh')">CN &times;1.6</button>
+        <button class="tab" data-tab="lh-g14" onclick="switchTab(this,'lh')">Global &times;1.4</button>
+        <button class="tab" data-tab="lh-g15" onclick="switchTab(this,'lh')">Global &times;1.5</button>
+      </div>
+      <table class="lh-table"><thead><tr><th>Token</th><th>Size</th><th>Line Height</th></tr></thead><tbody id="lh-body"></tbody></table>
+    </div>
+
+    <!-- Tokens -->
+    <div class="section">
+      <h3 class="section-title">Token Naming</h3>
+      <div class="token-pattern">TX / {Category} / {Size} / {Style}</div>
+      <div class="token-block">
+        <code>
+<span class="comment">/* Display Large — Baseline */</span>
+<span class="prop">--tx-display-large-baseline-size</span>: <span class="val">40</span><span class="unit">px</span>;
+<span class="prop">--tx-display-large-baseline-weight</span>: <span class="val">400</span>;
+<span class="prop">--tx-display-large-baseline-line-height</span>: <span class="val">auto</span>;
+<span class="prop">--tx-display-large-baseline-tracking</span>: <span class="val">0</span>;
+
+<span class="comment">/* Display Large — Emphasized */</span>
+<span class="prop">--tx-display-large-emphasized-size</span>: <span class="val">40</span><span class="unit">px</span>;
+<span class="prop">--tx-display-large-emphasized-weight</span>: <span class="val">500</span>;
+
+<span class="comment">/* Multi-line Line Height */</span>
+<span class="prop">--tx-body-large-line-height-cn</span>: <span class="val">26</span><span class="unit">px</span>;  <span class="comment">/* 16 &times; 1.6 */</span>
+<span class="prop">--tx-body-large-line-height-global</span>: <span class="val">22</span><span class="unit">px</span>;  <span class="comment">/* 16 &times; 1.4 */</span>
+        </code>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ PLACEHOLDERS ═══ -->
+  <div id="colors" class="section-anchor">
+    <div class="page-header">
+      <h2>Colors</h2>
+      <p>TX 颜色规范基于 Google Color Guidance 体系构建，仅深色模式。覆盖 Surface、Brand、Text、Overlay 等完整色彩角色。</p>
+    </div>
+
+    <!-- Surface -->
+    <div class="color-section">
+      <h3 class="color-section-title">Surface</h3>
+      <p class="color-section-desc">背景色 · 基于灰阶层级构建视觉纵深</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block dark-border" style="background:#121214;"></div><div class="swatch-name">Surface</div><div class="swatch-hex">#121214</div><div class="swatch-usage">一级灰 · 页面默认背景（优先使用）</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#1C1D20;"></div><div class="swatch-name">Surface Dim</div><div class="swatch-hex">#1C1D20</div><div class="swatch-usage">二级灰 · 页面内卡片背景</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#282A2E;"></div><div class="swatch-name">Surface Container</div><div class="swatch-hex">#282A2E</div><div class="swatch-usage">三级灰 · 仅弹窗/浮层背景（不用于页面卡片）</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#33353B;"></div><div class="swatch-name">Container High</div><div class="swatch-hex">#33353B</div><div class="swatch-usage">四级灰</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#3E4047;"></div><div class="swatch-name">Container Highest</div><div class="swatch-hex">#3E4047</div><div class="swatch-usage">五级灰</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#494C54;"></div><div class="swatch-name">Surface Bright</div><div class="swatch-hex">#494C54</div><div class="swatch-usage">六级灰</div></div>
+      </div>
+    </div>
+
+    <!-- Primary -->
+    <div class="color-section">
+      <h3 class="color-section-title">Primary</h3>
+      <p class="color-section-desc">主色 · 品牌核心金色调</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:#FFD980;"></div><div class="swatch-name">Primary</div><div class="swatch-hex">#FFD980</div><div class="swatch-usage">主单色深 · 全局主要</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#FFE4A6;"></div><div class="swatch-name">Primary Light</div><div class="swatch-hex">#FFE4A6</div><div class="swatch-usage">主单色浅</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#69614E;"></div><div class="swatch-name">Primary Disabled</div><div class="swatch-hex">#69614E</div><div class="swatch-usage">置灰 · 不可点击</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,217,128,0.1);"></div><div class="swatch-name">Primary 10%</div><div class="swatch-hex">#FFD980 10%</div><div class="swatch-usage">标签背景</div></div>
+      </div>
+    </div>
+
+    <!-- Secondary -->
+    <div class="color-section">
+      <h3 class="color-section-title">Secondary</h3>
+      <p class="color-section-desc">辅助色 · 蓝色系交互辅助</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:#2EA7FF;"></div><div class="swatch-name">Secondary</div><div class="swatch-hex">#2EA7FF</div><div class="swatch-usage">主单色-深</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#2ED9FF;"></div><div class="swatch-name">Secondary Light</div><div class="swatch-hex">#2ED9FF</div><div class="swatch-usage">主单色-浅</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#224C6C;"></div><div class="swatch-name">Secondary Disabled</div><div class="swatch-hex">#224C6C</div><div class="swatch-usage">置灰</div></div>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="color-section">
+      <h3 class="color-section-title">Error</h3>
+      <p class="color-section-desc">错误 / 警示色</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:#F55762;"></div><div class="swatch-name">Error</div><div class="swatch-hex">#F55762</div><div class="swatch-usage">警示、错误</div></div>
+      </div>
+    </div>
+
+    <!-- On Surface -->
+    <div class="color-section">
+      <h3 class="color-section-title">On Surface</h3>
+      <p class="color-section-desc">文本色 · 基于白色透明度层级</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.9);"></div><div class="swatch-name">Text 1</div><div class="swatch-hex">#FFF 90%</div><div class="swatch-usage">一级文字 · 标题、btn</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.75);"></div><div class="swatch-name">Text 2</div><div class="swatch-hex">#FFF 75%</div><div class="swatch-usage">二级文字 · 次级描述</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.6);"></div><div class="swatch-name">Text 3</div><div class="swatch-hex">#FFF 60%</div><div class="swatch-usage">三级文字 · 列表描述</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.5);"></div><div class="swatch-name">Text 4</div><div class="swatch-hex">#FFF 50%</div><div class="swatch-usage">四级文字 · 不重要描述</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.35);"></div><div class="swatch-name">Text 5</div><div class="swatch-hex">#FFF 35%</div><div class="swatch-usage">五级文字 · 输入框默认</div></div>
+      </div>
+      <div class="color-sub-label">Special Text</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:#161823;"></div><div class="swatch-name">Button Text</div><div class="swatch-hex">#161823</div><div class="swatch-usage">主btn文字</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(22,24,35,0.6);"></div><div class="swatch-name">Button Disabled</div><div class="swatch-hex">#161823 60%</div><div class="swatch-usage">btn不可点击色</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#5C3B1E;"></div><div class="swatch-name">Bubble Text</div><div class="swatch-hex">#5C3B1E</div><div class="swatch-usage">气泡&amp;Button 文字</div></div>
+      </div>
+    </div>
+
+    <!-- Surface Overlay -->
+    <div class="color-section">
+      <h3 class="color-section-title">Surface Overlay</h3>
+      <p class="color-section-desc">透明度填充 · 基于白色透明度</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(255,255,255,0.2);"></div><div class="swatch-name">Overlay 20%</div><div class="swatch-hex">#FFF 20%</div><div class="swatch-usage">特殊btn</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(255,255,255,0.15);"></div><div class="swatch-name">Overlay 15%</div><div class="swatch-hex">#FFF 15%</div><div class="swatch-usage">二级弹层</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(255,255,255,0.1);"></div><div class="swatch-name">Overlay 10%</div><div class="swatch-hex">#FFF 10%</div><div class="swatch-usage">气泡&amp;弹窗</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(255,255,255,0.06);"></div><div class="swatch-name">Overlay 6%</div><div class="swatch-hex">#FFF 6%</div><div class="swatch-usage">标签、横线</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(255,255,255,0.04);"></div><div class="swatch-name">Overlay 4%</div><div class="swatch-hex">#FFF 4%</div><div class="swatch-usage">长按&amp;点击</div></div>
+      </div>
+    </div>
+
+    <!-- Scrim -->
+    <div class="color-section">
+      <h3 class="color-section-title">Scrim</h3>
+      <p class="color-section-desc">遮罩层</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(0,0,0,0.7);"></div><div class="swatch-name">Mask Heavy</div><div class="swatch-hex">#000 70%</div><div class="swatch-usage">全屏遮罩-重</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(0,0,0,0.4);"></div><div class="swatch-name">Mask Medium</div><div class="swatch-hex">#000 40%</div><div class="swatch-usage">全屏遮罩-中</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(0,0,0,0.2);"></div><div class="swatch-name">Mask Light</div><div class="swatch-hex">#000 20%</div><div class="swatch-usage">全屏遮罩-浅</div></div>
+      </div>
+    </div>
+
+    <!-- Gender -->
+    <div class="color-section">
+      <h3 class="color-section-title">Gender</h3>
+      <p class="color-section-desc">性别标签色</p>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:#6083FF;"></div><div class="swatch-name">Male</div><div class="swatch-hex">#6083FF</div><div class="swatch-usage">男</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#FF70FA;"></div><div class="swatch-name">Female</div><div class="swatch-hex">#FF70FA</div><div class="swatch-usage">女</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#7660FF;"></div><div class="swatch-name">Other</div><div class="swatch-hex">#7660FF</div><div class="swatch-usage">其他</div></div>
+      </div>
+    </div>
+
+    <!-- Special -->
+    <div class="color-section">
+      <h3 class="color-section-title">Special</h3>
+      <p class="color-section-desc">会员 · 语音 · 特殊场景</p>
+      <div class="color-sub-label">普通会员 Talkie+</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:#EBD1FF;"></div><div class="swatch-name">VIP Theme</div><div class="swatch-hex">#EBD1FF</div><div class="swatch-usage">主题色</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(235,209,255,0.15);"></div><div class="swatch-name">VIP Selected</div><div class="swatch-hex">#EBD1FF 15%</div><div class="swatch-usage">选中</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:#01030F;"></div><div class="swatch-name">VIP Bg</div><div class="swatch-hex">#01030F</div><div class="swatch-usage">背景色</div></div>
+      </div>
+      <div class="color-sub-label">高级会员 Pro</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block dark-border" style="background:rgba(255,235,190,0.15);"></div><div class="swatch-name">Pro Selected</div><div class="swatch-hex">#FFEBBE 15%</div><div class="swatch-usage">选中</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:#08010F;"></div><div class="swatch-name">Pro Bg</div><div class="swatch-hex">#08010F</div><div class="swatch-usage">背景色</div></div>
+      </div>
+      <div class="color-sub-label">Voice / Chat</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:#363C4A;"></div><div class="swatch-name">User Bubble</div><div class="swatch-hex">#363C4A 98%</div><div class="swatch-usage">用户对话气泡</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#FCD3AD;"></div><div class="swatch-name">Host Name</div><div class="swatch-hex">#FCD3AD</div><div class="swatch-usage">主持人昵称</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#A9B2CB;"></div><div class="swatch-name">User Name</div><div class="swatch-hex">#A9B2CB</div><div class="swatch-usage">用户昵称</div></div>
+      </div>
+    </div>
+
+    <!-- Token Naming -->
+    <div class="section">
+      <h3 class="section-title">Color Token Naming</h3>
+      <div class="token-pattern">TX / Color / {Category} / {Token}</div>
+      <div class="token-block">
+        <code>
+<span class="comment">/* Surface */</span>
+<span class="prop">--tx-color-surface</span>: <span class="val">#121214</span>;
+<span class="prop">--tx-color-surface-dim</span>: <span class="val">#1C1D20</span>;
+<span class="prop">--tx-color-surface-container</span>: <span class="val">#282A2E</span>;
+
+<span class="comment">/* Primary */</span>
+<span class="prop">--tx-color-primary</span>: <span class="val">#FFD980</span>;
+<span class="prop">--tx-color-primary-light</span>: <span class="val">#FFE4A6</span>;
+<span class="prop">--tx-color-secondary</span>: <span class="val">#2EA7FF</span>;
+<span class="prop">--tx-color-error</span>: <span class="val">#F55762</span>;
+
+<span class="comment">/* On Surface — Text */</span>
+<span class="prop">--tx-color-text-1</span>: <span class="val">rgba(255, 255, 255, 0.9)</span>;
+<span class="prop">--tx-color-text-2</span>: <span class="val">rgba(255, 255, 255, 0.75)</span>;
+<span class="prop">--tx-color-text-3</span>: <span class="val">rgba(255, 255, 255, 0.6)</span>;
+<span class="prop">--tx-color-text-4</span>: <span class="val">rgba(255, 255, 255, 0.5)</span>;
+<span class="prop">--tx-color-text-5</span>: <span class="val">rgba(255, 255, 255, 0.35)</span>;
+
+<span class="comment">/* Overlay */</span>
+<span class="prop">--tx-color-overlay-20</span>: <span class="val">rgba(255, 255, 255, 0.2)</span>;
+<span class="prop">--tx-color-overlay-15</span>: <span class="val">rgba(255, 255, 255, 0.15)</span>;
+<span class="prop">--tx-color-overlay-10</span>: <span class="val">rgba(255, 255, 255, 0.1)</span>;
+
+<span class="comment">/* Scrim */</span>
+<span class="prop">--tx-color-mask-heavy</span>: <span class="val">rgba(0, 0, 0, 0.7)</span>;
+<span class="prop">--tx-color-mask-medium</span>: <span class="val">rgba(0, 0, 0, 0.4)</span>;
+<span class="prop">--tx-color-mask-light</span>: <span class="val">rgba(0, 0, 0, 0.2)</span>;
+        </code>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div id="spacing" class="section-anchor">
+    <div class="page-header">
+      <h2>Spacing</h2>
+      <p>TX 间距栅格规范定义了统一的间距体系。小间距跨度低，适配精细元素；大间距跨度大，保证模块整体性。通过间距变量保证页面节奏与研发还原度。</p>
+    </div>
+
+    <!-- Spacing Scale Visual -->
+    <div class="section">
+      <h3 class="section-title">Spacing Scale</h3>
+      <div style="background:var(--bg-card);border-radius:var(--radius);padding:36px 32px;">
+        <div style="display:flex;align-items:flex-end;gap:32px;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--border);">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S0</div>
+            <div style="width:2px;height:64px;background:var(--accent);border-radius:1px;opacity:.6;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">2</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S1</div>
+            <div style="width:4px;height:64px;background:var(--accent);border-radius:2px;opacity:.7;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">4</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S2</div>
+            <div style="width:8px;height:64px;background:var(--accent);border-radius:3px;opacity:.75;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">8</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S3</div>
+            <div style="width:12px;height:64px;background:var(--accent);border-radius:4px;opacity:.8;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">12</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S4</div>
+            <div style="width:16px;height:64px;background:var(--accent);border-radius:4px;opacity:.85;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">16</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S5</div>
+            <div style="width:20px;height:64px;background:var(--accent);border-radius:4px;opacity:.9;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">20</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S6</div>
+            <div style="width:24px;height:64px;background:var(--accent);border-radius:4px;opacity:.95;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">24</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">S7</div>
+            <div style="width:32px;height:64px;background:var(--accent);border-radius:4px;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">32</div>
+          </div>
+        </div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--text-tertiary);line-height:1.8;">
+          <span style="color:var(--text-secondary);">2</span> <span style="opacity:.4;">&rarr;</span> <span style="color:var(--text-secondary);">4</span> <span style="opacity:.4;">&rarr;</span> <span style="color:var(--text-secondary);">8</span> <span style="opacity:.4;">&rarr;</span> <span style="color:var(--text-secondary);">12</span> <span style="opacity:.4;">&rarr;</span> <span style="color:var(--text-secondary);">16</span> <span style="opacity:.4;">&rarr;</span> <span style="color:var(--text-secondary);">20</span> <span style="opacity:.4;">&rarr;</span> <span style="color:var(--text-secondary);">24</span> <span style="opacity:.4;">&rarr;</span> <span style="color:var(--text-secondary);">32</span><br>
+          <span style="color:var(--accent);opacity:.6;">+2 &nbsp; +4 &nbsp; +4 &nbsp; +4 &nbsp; +4 &nbsp; +4 &nbsp; +8</span> &mdash; 极小间距 2pt 用于标题描述贴合，小间距 4pt 步进，最大间距跨度加大
+        </div>
+      </div>
+    </div>
+
+    <!-- Spacing Token Table -->
+    <div class="section">
+      <h3 class="section-title">Spacing Tokens</h3>
+      <table class="lh-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td class="token">s0</td><td style="font-family:var(--mono);font-size:13px;">2pt</td><td style="color:var(--text-secondary);">极小间距 · 小标题与描述文字之间的间距</td></tr>
+          <tr><td class="token">s1</td><td style="font-family:var(--mono);font-size:13px;">4pt</td><td style="color:var(--text-secondary);">最小间距 · 图标与文字微间距、紧密排列元素间隙</td></tr>
+          <tr><td class="token">s2</td><td style="font-family:var(--mono);font-size:13px;">8pt</td><td style="color:var(--text-secondary);">小间距 · 同组元素间距、表单元素内间距</td></tr>
+          <tr><td class="token">s3</td><td style="font-family:var(--mono);font-size:13px;">12pt</td><td style="color:var(--text-secondary);">中小间距 · 紧凑型布局边距、列表项内间距</td></tr>
+          <tr><td class="token">s4</td><td style="font-family:var(--mono);font-size:13px;">16pt</td><td style="color:var(--text-secondary);">标准间距 · 通用布局边距、卡片内间距、模块间分隔</td></tr>
+          <tr><td class="token">s5</td><td style="font-family:var(--mono);font-size:13px;">20pt</td><td style="color:var(--text-secondary);">中大间距 · 模块间间距、区块分隔</td></tr>
+          <tr><td class="token">s6</td><td style="font-family:var(--mono);font-size:13px;">24pt</td><td style="color:var(--text-secondary);">大间距 · 板块间距、页面区域分隔</td></tr>
+          <tr><td class="token">s7</td><td style="font-family:var(--mono);font-size:13px;">32pt</td><td style="color:var(--text-secondary);">最大间距 · 大区块间距、页面级分隔</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Page Layout -->
+    <div class="section">
+      <h3 class="section-title">Page Layout</h3>
+      <div class="weight-compare">
+        <!-- General Layout -->
+        <div class="weight-box" style="padding:0;overflow:hidden;">
+          <div style="padding:24px 28px 20px;">
+            <div class="wlabel"><span class="dot" style="background:var(--accent)"></span> 通用布局 · GENERAL</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">最常使用的通用布局，保留内容边距左右 <strong style="color:var(--text-primary);">16pt</strong> 的间距</div>
+          </div>
+          <div style="padding:0 28px 28px;display:flex;justify-content:center;">
+            <div style="width:200px;height:360px;border-radius:20px;border:2px solid var(--border-strong);position:relative;overflow:hidden;background:var(--bg);">
+              <!-- Status bar -->
+              <div style="height:24px;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;">
+                <div style="font-size:7px;color:var(--text-tertiary);">9:41</div>
+              </div>
+              <!-- Nav bar -->
+              <div style="height:24px;display:flex;align-items:center;padding:0 16px;">
+                <div style="font-size:8px;color:var(--text-secondary);font-weight:500;">Page Title</div>
+              </div>
+              <!-- Content with 16pt margins highlighted -->
+              <div style="position:relative;padding:8px 0;">
+                <!-- Left margin indicator -->
+                <div style="position:absolute;left:0;top:0;bottom:0;width:16px;background:rgba(41,151,255,.08);border-right:1px dashed rgba(41,151,255,.3);"></div>
+                <!-- Right margin indicator -->
+                <div style="position:absolute;right:0;top:0;bottom:0;width:16px;background:rgba(41,151,255,.08);border-left:1px dashed rgba(41,151,255,.3);"></div>
+                <!-- Content blocks -->
+                <div style="margin:0 16px;">
+                  <div style="height:40px;background:rgba(255,255,255,.04);border-radius:6px;margin-bottom:8px;"></div>
+                  <div style="height:24px;background:rgba(255,255,255,.04);border-radius:4px;margin-bottom:6px;width:70%;"></div>
+                  <div style="height:24px;background:rgba(255,255,255,.04);border-radius:4px;margin-bottom:12px;width:50%;"></div>
+                  <div style="height:56px;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:8px;"></div>
+                  <div style="height:56px;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:8px;"></div>
+                  <div style="height:56px;background:rgba(255,255,255,.04);border-radius:8px;"></div>
+                </div>
+                <!-- Margin labels -->
+                <div style="position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:7px;color:var(--accent);font-family:var(--mono);font-weight:500;">16pt</div>
+                <div style="position:absolute;right:2px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:7px;color:var(--accent);font-family:var(--mono);font-weight:500;">16pt</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:0 28px 24px;text-align:center;">
+            <div style="display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-dim);padding:4px 12px;border-radius:4px;">padding-horizontal: s4 (16pt)</div>
+          </div>
+        </div>
+        <!-- Compact Layout -->
+        <div class="weight-box" style="padding:0;overflow:hidden;">
+          <div style="padding:24px 28px 20px;">
+            <div class="wlabel"><span class="dot" style="background:var(--orange)"></span> 紧凑型布局 · COMPACT</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">需要内容承载量比较大的场景，如<strong style="color:var(--text-primary);">对话 / 聊天</strong>页面</div>
+          </div>
+          <div style="padding:0 28px 28px;display:flex;justify-content:center;">
+            <div style="width:200px;height:360px;border-radius:20px;border:2px solid var(--border-strong);position:relative;overflow:hidden;background:var(--bg);">
+              <!-- Status bar -->
+              <div style="height:24px;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;">
+                <div style="font-size:7px;color:var(--text-tertiary);">9:41</div>
+              </div>
+              <!-- Nav bar -->
+              <div style="height:24px;display:flex;align-items:center;padding:0 12px;">
+                <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.1);margin-right:6px;"></div>
+                <div style="font-size:8px;color:var(--text-secondary);font-weight:500;">Chat</div>
+              </div>
+              <!-- Content with 12pt margins highlighted -->
+              <div style="position:relative;padding:8px 0;flex:1;">
+                <!-- Left margin indicator -->
+                <div style="position:absolute;left:0;top:0;bottom:0;width:12px;background:rgba(255,159,10,.08);border-right:1px dashed rgba(255,159,10,.3);"></div>
+                <!-- Right margin indicator -->
+                <div style="position:absolute;right:0;top:0;bottom:0;width:12px;background:rgba(255,159,10,.08);border-left:1px dashed rgba(255,159,10,.3);"></div>
+                <!-- Chat bubbles -->
+                <div style="margin:0 12px;">
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <!-- AI bubble -->
+                    <div style="height:28px;background:rgba(255,255,255,.06);border-radius:4px 10px 10px 4px;width:75%;"></div>
+                    <!-- User bubble -->
+                    <div style="height:22px;background:rgba(255,159,10,.12);border-radius:10px 4px 4px 10px;width:45%;align-self:flex-end;"></div>
+                    <!-- AI bubble -->
+                    <div style="height:36px;background:rgba(255,255,255,.06);border-radius:4px 10px 10px 4px;width:80%;"></div>
+                    <!-- User bubble -->
+                    <div style="height:22px;background:rgba(255,159,10,.12);border-radius:10px 4px 4px 10px;width:50%;align-self:flex-end;"></div>
+                    <!-- AI bubble long -->
+                    <div style="height:48px;background:rgba(255,255,255,.06);border-radius:4px 10px 10px 4px;width:85%;"></div>
+                  </div>
+                </div>
+                <!-- Margin labels -->
+                <div style="position:absolute;left:1px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:7px;color:var(--orange);font-family:var(--mono);font-weight:500;">12pt</div>
+                <div style="position:absolute;right:1px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:7px;color:var(--orange);font-family:var(--mono);font-weight:500;">12pt</div>
+              </div>
+              <!-- Input bar -->
+              <div style="height:32px;border-top:1px solid var(--border);display:flex;align-items:center;padding:0 12px;">
+                <div style="flex:1;height:18px;background:rgba(255,255,255,.04);border-radius:9px;"></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:0 28px 24px;text-align:center;">
+            <div style="display:inline-block;font-family:var(--mono);font-size:11px;color:var(--orange);background:rgba(255,159,10,.1);padding:4px 12px;border-radius:4px;">padding-horizontal: s3 (12pt)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage Guide -->
+    <div class="section">
+      <h3 class="section-title">Usage Guide</h3>
+      <div class="rule-cards">
+        <div class="rule-card">
+          <div class="label">同组内元素</div>
+          <div class="value" style="font-size:24px;">s1 / s2</div>
+          <div class="desc">4pt / 8pt · 图标与文字、标签内间距</div>
+        </div>
+        <div class="rule-card">
+          <div class="label">组与组之间</div>
+          <div class="value" style="font-size:24px;">s3 / s4</div>
+          <div class="desc">12pt / 16pt · 列表项、卡片内容间隔</div>
+        </div>
+        <div class="rule-card">
+          <div class="label">模块与模块</div>
+          <div class="value" style="font-size:24px;">s5 / s6</div>
+          <div class="desc">20pt / 24pt · 板块间距、区域分隔</div>
+        </div>
+        <div class="rule-card">
+          <div class="label">页面级区块</div>
+          <div class="value" style="font-size:24px;">s7</div>
+          <div class="desc">32pt · 大区块间距、页面级分隔</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Scenarios -->
+    <div class="section">
+      <h3 class="section-title">Common Scenarios</h3>
+      <table class="lh-table">
+        <thead><tr><th>Scenario</th><th>Token</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--text-secondary);">小标题与描述文字间距</td><td class="token">s0</td><td style="font-family:var(--mono);font-size:13px;">2pt</td></tr>
+          <tr><td style="color:var(--text-secondary);">图标与文字间距</td><td class="token">s1</td><td style="font-family:var(--mono);font-size:13px;">4pt</td></tr>
+          <tr><td style="color:var(--text-secondary);">标签内间距 / 列表项内部元素</td><td class="token">s2</td><td style="font-family:var(--mono);font-size:13px;">8pt</td></tr>
+          <tr><td style="color:var(--text-secondary);">紧凑型页面左右边距 (对话/聊天)</td><td class="token">s3</td><td style="font-family:var(--mono);font-size:13px;">12pt</td></tr>
+          <tr><td style="color:var(--text-secondary);">通用页面左右边距 / 卡片内 padding</td><td class="token">s4</td><td style="font-family:var(--mono);font-size:13px;">16pt</td></tr>
+          <tr><td style="color:var(--text-secondary);">模块标题与内容间距</td><td class="token">s4</td><td style="font-family:var(--mono);font-size:13px;">16pt</td></tr>
+          <tr><td style="color:var(--text-secondary);">模块间间距</td><td class="token">s5 / s6</td><td style="font-family:var(--mono);font-size:13px;">20pt / 24pt</td></tr>
+          <tr><td style="color:var(--text-secondary);">页面大区块间距</td><td class="token">s7</td><td style="font-family:var(--mono);font-size:13px;">32pt</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Fixed Size -->
+    <div class="section">
+      <h3 class="section-title">Fixed Size Elements</h3>
+      <div class="rule-desc"><strong>padding / 间距，固定尺寸元素优先使用但不被约束</strong> — 部分元素使用固定尺寸，间距 Token 作为参考但不做强制约束。</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px 28px;flex:1;min-width:200px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);font-weight:500;margin-bottom:16px;">Button · Large</div>
+          <div style="height:44px;background:linear-gradient(135deg,rgba(255,217,128,.15),rgba(255,217,128,.05));border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;">
+            <span style="font-size:13px;color:var(--text-primary);font-weight:500;">Button</span>
+            <div style="position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;color:var(--orange);">44pt</div>
+          </div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px 28px;flex:1;min-width:200px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);font-weight:500;margin-bottom:16px;">Navigation Bar</div>
+          <div style="height:44px;background:rgba(255,255,255,.03);border-radius:10px;display:flex;align-items:center;padding:0 12px;position:relative;">
+            <div style="width:12px;height:12px;border:1.5px solid var(--text-tertiary);border-radius:2px;"></div>
+            <span style="font-size:11px;color:var(--text-secondary);font-weight:500;margin-left:8px;">Page Title</span>
+            <div style="position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;color:var(--orange);">44pt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Token Naming -->
+    <div class="section">
+      <h3 class="section-title">Spacing Token CSS</h3>
+      <div class="token-pattern">TX / Spacing / {Token}</div>
+      <div class="token-block">
+        <code>
+<span class="comment">/* Spacing Scale */</span>
+<span class="prop">--tx-spacing-s0</span>: <span class="val">2</span><span class="unit">px</span>;
+<span class="prop">--tx-spacing-s1</span>: <span class="val">4</span><span class="unit">px</span>;
+<span class="prop">--tx-spacing-s2</span>: <span class="val">8</span><span class="unit">px</span>;
+<span class="prop">--tx-spacing-s3</span>: <span class="val">12</span><span class="unit">px</span>;
+<span class="prop">--tx-spacing-s4</span>: <span class="val">16</span><span class="unit">px</span>;
+<span class="prop">--tx-spacing-s5</span>: <span class="val">20</span><span class="unit">px</span>;
+<span class="prop">--tx-spacing-s6</span>: <span class="val">24</span><span class="unit">px</span>;
+<span class="prop">--tx-spacing-s7</span>: <span class="val">32</span><span class="unit">px</span>;
+
+<span class="comment">/* Page Margin */</span>
+<span class="prop">--tx-page-margin-general</span>: <span class="val">16</span><span class="unit">px</span>;  <span class="comment">/* 通用布局 · s4 */</span>
+<span class="prop">--tx-page-margin-compact</span>: <span class="val">12</span><span class="unit">px</span>;  <span class="comment">/* 紧凑型布局 · s3 · 对话/聊天 */</span>
+        </code>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div id="iconography" class="section-anchor">
+    <div class="page-header">
+      <h2>Icon</h2>
+      <p>TX 图标规范定义了统一的图标尺寸、样式与命名体系。图标分为线性（Line）与面性（Fill）两种样式，覆盖 12px ~ 56px 共 7 档尺寸。</p>
+    </div>
+
+    <!-- Naming Convention -->
+    <div class="section">
+      <h3 class="section-title">Naming Convention</h3>
+      <div class="token-pattern">{功能名}_{样式}_{尺寸}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);font-weight:500;margin-bottom:8px;">功能名</div>
+          <div style="font-family:var(--mono);font-size:13px;color:var(--accent);">search</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:6px;">小写驼峰，描述图标含义</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);font-weight:500;margin-bottom:8px;">样式</div>
+          <div style="font-family:var(--mono);font-size:13px;color:var(--green);">line</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:6px;">line（线性）或 fill（面性）</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);font-weight:500;margin-bottom:8px;">尺寸</div>
+          <div style="font-family:var(--mono);font-size:13px;color:var(--orange);">24</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:6px;">数字，单位 px</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;background:var(--bg-card);border-radius:var(--radius);padding:20px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--text-tertiary);">示例:</span>
+        <code style="font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-dim);padding:4px 10px;border-radius:4px;">search_line_24</code>
+        <code style="font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-dim);padding:4px 10px;border-radius:4px;">praise_fill_24</code>
+        <code style="font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-dim);padding:4px 10px;border-radius:4px;">wechat_fill_36</code>
+        <code style="font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-dim);padding:4px 10px;border-radius:4px;">arrowright_line_12</code>
+      </div>
+    </div>
+
+    <!-- Icon Sizes -->
+    <div class="section">
+      <h3 class="section-title">Icon Sizes</h3>
+      <div style="background:var(--bg-card);border-radius:var(--radius);padding:36px 32px;">
+        <!-- Size visual -->
+        <div style="display:flex;align-items:flex-end;gap:40px;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--border);">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:12px;height:12px;border-radius:3px;border:1.5px solid var(--accent);opacity:.7;"></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">12</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:16px;height:16px;border-radius:3px;border:1.5px solid var(--accent);opacity:.75;"></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">16</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:20px;height:20px;border-radius:4px;border:1.5px solid var(--accent);opacity:.8;"></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">20</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:24px;height:24px;border-radius:5px;border:1.5px solid var(--accent);opacity:.85;"></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">24</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:6px;border:1.5px solid var(--accent);opacity:.9;"></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">32</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:7px;border:1.5px solid var(--accent);opacity:.95;"></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">36</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:56px;height:56px;border-radius:10px;border:1.5px solid var(--accent);"></div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">56</div>
+          </div>
+        </div>
+        <!-- Size table -->
+        <table class="lh-table" style="margin:0;">
+          <thead><tr><th>Size</th><th>Style</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td class="token">12px</td><td style="color:var(--text-secondary);">线 / 面</td><td style="color:var(--text-secondary);">辅助小图标 · 箭头、关闭、展开收起、排序</td></tr>
+            <tr><td class="token">16px</td><td style="color:var(--text-secondary);">线 / 面</td><td style="color:var(--text-secondary);">小功能图标 · 复选框、设置、播放暂停、标签内图标</td></tr>
+            <tr><td class="token">20px</td><td style="color:var(--text-secondary);">线 / 面</td><td style="color:var(--text-secondary);">中等功能图标 · 添加、删除、置顶、操作入口</td></tr>
+            <tr><td class="token">24px</td><td style="color:var(--text-secondary);">线 / 面</td><td style="color:var(--text-secondary);"><strong style="color:var(--text-primary);">最常用</strong> · 导航、操作栏、工具栏、社交互动</td></tr>
+            <tr><td class="token">32px</td><td style="color:var(--text-secondary);">面</td><td style="color:var(--text-secondary);">大操作图标 · 聊天、分享、举报、通话弹窗项</td></tr>
+            <tr><td class="token">36px</td><td style="color:var(--text-secondary);">面</td><td style="color:var(--text-secondary);">分享平台图标 + 语音通话控件</td></tr>
+            <tr><td class="token">56px</td><td style="color:var(--text-secondary);">面（多色）</td><td style="color:var(--text-secondary);">通知 / 消息类型图标</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Icon Style -->
+    <div class="section">
+      <h3 class="section-title">Icon Style</h3>
+      <div class="weight-compare">
+        <!-- Line -->
+        <div class="weight-box">
+          <div class="wlabel"><span class="dot" style="background:var(--text-tertiary)"></span> 线性 · LINE</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">描边风格，视觉较轻。用于<strong style="color:var(--text-primary);">默认态 / 未选中 / 未激活</strong></div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;">
+              <div style="width:24px;height:24px;border-radius:50%;border:1.5px solid var(--text-secondary);"></div>
+            </div>
+            <div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;">
+              <div style="width:24px;height:24px;position:relative;"><div style="width:20px;height:20px;border:1.5px solid var(--text-secondary);border-radius:4px;position:absolute;top:2px;left:2px;"></div></div>
+            </div>
+            <div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;">
+              <div style="width:20px;height:20px;border-bottom:1.5px solid var(--text-secondary);border-left:1.5px solid var(--text-secondary);transform:rotate(-45deg) translate(2px,-2px);"></div>
+            </div>
+          </div>
+          <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--text-tertiary);">like_line_24 · search_line_24 · back_line_24</div>
+        </div>
+        <!-- Fill -->
+        <div class="weight-box">
+          <div class="wlabel"><span class="dot" style="background:var(--accent)"></span> 面性 · FILL</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">实心填充，视觉较重。用于<strong style="color:var(--text-primary);">激活态 / 选中态 / 强调展示</strong></div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--text-primary);"></div>
+            </div>
+            <div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;">
+              <div style="width:24px;height:24px;position:relative;"><div style="width:20px;height:20px;background:var(--text-primary);border-radius:4px;position:absolute;top:2px;left:2px;"></div></div>
+            </div>
+            <div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;">
+              <div style="width:0;height:0;border-left:12px solid var(--text-primary);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px;"></div>
+            </div>
+          </div>
+          <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--text-tertiary);">praise_fill_24 · collect_fill_24 · play_fill_24</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line/Fill Toggle -->
+    <div class="section">
+      <h3 class="section-title">Line / Fill Toggle</h3>
+      <table class="lh-table">
+        <thead><tr><th>Scenario</th><th>Default (Line)</th><th>Active (Fill)</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--text-secondary);">点赞</td><td class="token">like_line_24</td><td class="token">praise_fill_24</td></tr>
+          <tr><td style="color:var(--text-secondary);">点踩</td><td class="token">dislike_line_24</td><td class="token">refute_fill_24</td></tr>
+          <tr><td style="color:var(--text-secondary);">收藏</td><td class="token">collect_line_24</td><td class="token">collect_fill_24</td></tr>
+          <tr><td style="color:var(--text-secondary);">分享</td><td class="token">share_line_24</td><td class="token">share_fill_24</td></tr>
+          <tr><td style="color:var(--text-secondary);">设置</td><td class="token">setting_line_24</td><td class="token">setting_fill_24</td></tr>
+          <tr><td style="color:var(--text-secondary);">工具栏图标</td><td style="color:var(--text-secondary);">始终使用 line</td><td style="color:var(--text-tertiary);">—</td></tr>
+          <tr><td style="color:var(--text-secondary);">弹窗操作项</td><td style="color:var(--text-tertiary);">—</td><td style="color:var(--text-secondary);">始终使用 fill</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Color Mode -->
+    <div class="section">
+      <h3 class="section-title">Color Mode</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-tertiary);font-weight:600;margin-bottom:16px;">Monochrome · 单色</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">绝大多数图标使用单色，颜色跟随文本色 Token</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);"></div></div>
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);"></div></div>
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);"></div></div>
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);"></div></div>
+          </div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text-tertiary);margin-top:12px;">text-1 (90%) · text-2 (75%) · text-3 (60%) · text-4 (50%)</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-tertiary);font-weight:600;margin-bottom:16px;">Multicolor · 多色</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">特定场景使用多色，如互动反馈、通知分类、分享平台</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;background:var(--pink);"></div></div>
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;background:var(--accent);"></div></div>
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;background:var(--green);"></div></div>
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;"><div style="width:16px;height:16px;border-radius:50%;background:var(--orange);"></div></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-tertiary);margin-top:12px;">20px 互动 · 24px 个人中心 · 56px 通知消息</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Format -->
+    <div class="section">
+      <h3 class="section-title">Format</h3>
+      <div class="weight-compare">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--accent);">SVG</div>
+            <div style="font-size:10px;background:rgba(48,209,88,.1);color:var(--green);padding:3px 8px;border-radius:5px;font-weight:600;letter-spacing:.5px;">PRIMARY</div>
+          </div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">矢量格式，可缩放无损。绝大多数图标使用此格式。</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--text-tertiary);">PNG</div>
+            <div style="font-size:10px;background:rgba(255,255,255,.04);color:var(--text-tertiary);padding:3px 8px;border-radius:5px;font-weight:600;letter-spacing:.5px;">SPECIAL</div>
+          </div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">位图格式。仅用于动画图标（loading）、特殊渐变效果。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="section">
+      <h3 class="section-title">Common Icons Reference</h3>
+      <div class="tabs">
+        <button class="tab active" data-tab="icon-nav" onclick="switchIconTab(this)">Navigation</button>
+        <button class="tab" data-tab="icon-social" onclick="switchIconTab(this)">Social</button>
+        <button class="tab" data-tab="icon-chat" onclick="switchIconTab(this)">Chat</button>
+        <button class="tab" data-tab="icon-share" onclick="switchIconTab(this)">Share</button>
+      </div>
+      <div id="icon-ref-container">
+        <table class="lh-table" id="icon-ref-table"></table>
+      </div>
+    </div>
+
+    <!-- Figma Icon Library -->
+    <div class="section">
+      <h3 class="section-title">Figma Icon Library（Vibe Coding）</h3>
+      <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px 32px;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:600;">核心原则</div>
+          <div style="flex:1;height:1px;background:var(--border);"></div>
+        </div>
+        <div style="font-size:14px;color:var(--text-primary);font-weight:500;margin-bottom:8px;">内部优先，外部兜底</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">任何需要 icon 的场景，必须先从 Talkie 内部 Figma icon 库查找，确认不存在后才可使用外部资源。</div>
+      </div>
+      <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px 32px;margin-bottom:20px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-tertiary);font-weight:600;margin-bottom:16px;">库信息</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+          <div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">Library</div>
+            <div style="font-family:var(--mono);font-size:13px;color:var(--text-primary);">Talkie_组件库</div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">File Key</div>
+            <code style="font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-dim);padding:3px 8px;border-radius:4px;">L2Nb5Co97W5n9PM7DgHl1k</code>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px;">Icon Root Node</div>
+            <code style="font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-dim);padding:3px 8px;border-radius:4px;">3651:2397</code>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px 32px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-tertiary);font-weight:600;margin-bottom:20px;">调用流程</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600;flex-shrink:0;">1</div>
+            <div>
+              <div style="font-size:13px;color:var(--text-primary);font-weight:500;margin-bottom:4px;">搜索内部库</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">调用 <code style="font-family:var(--mono);font-size:11px;color:var(--accent);">search_design_system</code> 搜索 icon 关键词（英文），如 close / search / arrow</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600;flex-shrink:0;">2</div>
+            <div>
+              <div style="font-size:13px;color:var(--text-primary);font-weight:500;margin-bottom:4px;">获取 SVG 代码</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">调用 <code style="font-family:var(--mono);font-size:11px;color:var(--accent);">get_design_context</code> 传入匹配的 nodeId，获取 SVG 源码</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600;flex-shrink:0;">3</div>
+            <div>
+              <div style="font-size:13px;color:var(--text-primary);font-weight:500;margin-bottom:4px;">在代码中使用</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">将 SVG 封装为组件或内联使用，颜色用 <code style="font-family:var(--mono);font-size:11px;color:var(--accent);">currentColor</code></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+          <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:8px;">兜底策略（内部库无匹配时）</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+            ① 告知用户"Talkie icon 库中未找到 [xxx] 图标" → ② 推荐 <code style="font-family:var(--mono);font-size:11px;color:var(--green);">lucide-react</code> → ③ 简单图形可内联 SVG
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div id="components" class="section-anchor">
+    <div class="page-header">
+      <h2>Components</h2>
+      <p>TX 通用组件规范，定义了 Button、Tab、Dialog、Toast 等基础组件的变体、尺寸与交互规则。</p>
+    </div>
+
+    <!-- Button -->
+    <div class="section">
+      <h3 class="section-title">Button</h3>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <h4>Variants</h4>
+          <div class="variant-tags">
+            <span class="variant-tag accent">Default</span>
+            <span class="variant-tag accent">Filled</span>
+            <span class="variant-tag accent">Outline</span>
+          </div>
+          <table class="spec-table">
+            <thead><tr><th>Size</th><th>Height</th><th>Min W</th><th>Radius</th><th>Font</th></tr></thead>
+            <tbody>
+              <tr><td>Small</td><td>28px</td><td>78px</td><td>14px</td><td>12px</td></tr>
+              <tr><td>Regular</td><td>36px</td><td>85px</td><td>18px</td><td>14px</td></tr>
+              <tr><td>Large</td><td>44px</td><td>172px</td><td>22px</td><td>16px</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comp-card">
+          <h4>Type Styles (Dark)</h4>
+          <table class="spec-table">
+            <thead><tr><th>Type</th><th>Background</th><th>Text</th><th>Border</th></tr></thead>
+            <tbody>
+              <tr><td>Default</td><td>transparent</td><td><code>#FFF 90%</code></td><td>1px #FFF 15%</td></tr>
+              <tr><td>Filled</td><td><code>#FFD980</code></td><td><code>#161823</code></td><td>none</td></tr>
+              <tr><td>Outline</td><td>transparent</td><td><code>#FFD980</code></td><td>1px #FFD980</td></tr>
+            </tbody>
+          </table>
+          <div class="sub">Bottom Bar</div>
+          <table class="spec-table">
+            <thead><tr><th>Variant</th><th>Size</th></tr></thead>
+            <tbody>
+              <tr><td>TwoButtonX</td><td>390 &times; 96px</td></tr>
+              <tr><td>TwoButtonY</td><td>390 &times; 152px</td></tr>
+              <tr><td>SingleButton</td><td>390 &times; 102px</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab -->
+    <div class="section">
+      <h3 class="section-title">Tab</h3>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <h4>TabItem</h4>
+          <div class="variant-tags">
+            <span class="variant-tag accent">Default</span>
+            <span class="variant-tag accent">Tag</span>
+            <span class="variant-tag">Small</span>
+            <span class="variant-tag">Regular</span>
+            <span class="variant-tag">Large</span>
+          </div>
+          <table class="spec-table">
+            <thead><tr><th>Size</th><th>Height</th><th>Font</th></tr></thead>
+            <tbody>
+              <tr><td>Small</td><td>44px</td><td>13px</td></tr>
+              <tr><td>Regular</td><td>44px</td><td>14px</td></tr>
+              <tr><td>Large</td><td>44px</td><td>16px</td></tr>
+            </tbody>
+          </table>
+          <div class="comp-note">Default: 底部指示条 &nbsp;|&nbsp; Tag: 胶囊填充背景</div>
+        </div>
+        <div class="comp-card">
+          <h4>TabList</h4>
+          <table class="spec-table">
+            <thead><tr><th>Property</th><th>Values</th></tr></thead>
+            <tbody>
+              <tr><td>语言</td><td>星野 / Talkie</td></tr>
+              <tr><td>Item 数量</td><td>2 / 3 / 4 / 5 / 6</td></tr>
+              <tr><td>Width</td><td>390px（全屏等分）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog + ActionSheet -->
+    <div class="section">
+      <h3 class="section-title">Dialog &amp; ActionSheet</h3>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <h4>Dialog</h4>
+          <div class="variant-tags">
+            <span class="variant-tag">主标题 on/off</span>
+            <span class="variant-tag">1~2 按钮</span>
+            <span class="variant-tag">附选项 on/off</span>
+          </div>
+          <table class="spec-table">
+            <thead><tr><th>Property</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Width</td><td>280px</td></tr>
+              <tr><td>Radius</td><td>16px</td></tr>
+              <tr><td>Background</td><td><code>#282A2E</code></td></tr>
+              <tr><td>Padding</td><td>24px</td></tr>
+              <tr><td>标题</td><td>16px Medium, <code>#FFF 90%</code></td></tr>
+              <tr><td>描述</td><td>14px Regular, <code>#FFF 60%</code></td></tr>
+              <tr><td>主操作</td><td><code>#FFD980</code> Primary</td></tr>
+              <tr><td>次操作</td><td><code>#FFF 60%</code></td></tr>
+              <tr><td>遮罩层</td><td><code>#000 40%</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comp-card">
+          <h4>ActionSheet</h4>
+          <div class="variant-tags">
+            <span class="variant-tag">Y/1</span>
+            <span class="variant-tag">Y/2</span>
+            <span class="variant-tag">Y/3</span>
+            <span class="variant-tag">Y/4</span>
+            <span class="variant-tag">Y/5</span>
+          </div>
+          <table class="spec-table">
+            <thead><tr><th>Property</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Width</td><td>390px（全屏）</td></tr>
+              <tr><td>外层背景</td><td><code>#1C1D20</code> Surface Dim</td></tr>
+              <tr><td>外层圆角</td><td><strong>16px</strong>（顶部）</td></tr>
+              <tr><td>滑动条</td><td>36&times;5px, <code>#FFF 50%</code> 距顶 8px</td></tr>
+              <tr><td>操作项区域</td><td><code>#282A2E</code> Surface Container, 圆角 12px</td></tr>
+              <tr><td>操作项</td><td>16px Medium, <code>#FFF 90%</code>, 纯文字居中</td></tr>
+              <tr><td>取消按钮</td><td><code>#282A2E</code>, 16px <code>#FFF 75%</code>, 独立分组</td></tr>
+              <tr><td>危险操作</td><td><code>#F55762</code> Error</td></tr>
+              <tr><td>HomeIndicator</td><td><code>#FFF 20%</code>, 5px</td></tr>
+            </tbody>
+          </table>
+          <div class="comp-note">从底部滑入，点击遮罩或取消关闭 · 操作项无 icon、无分割线</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast + Popover -->
+    <div class="section">
+      <h3 class="section-title">Toast &amp; Popover</h3>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <h4>Toast</h4>
+          <div class="variant-tags">
+            <span class="variant-tag accent">Text</span>
+            <span class="variant-tag accent">Loading</span>
+          </div>
+          <table class="spec-table">
+            <thead><tr><th>Property</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Min Width</td><td>80px</td></tr>
+              <tr><td>Max Width</td><td>屏幕 80%（极限 360px）</td></tr>
+              <tr><td>Padding</td><td>12px 20px</td></tr>
+              <tr><td>Radius</td><td>22px</td></tr>
+              <tr><td>Background</td><td><code>#FFF 20%</code> blur</td></tr>
+              <tr><td>Font</td><td>14px, <code>#FFF 90%</code></td></tr>
+              <tr><td>Loading</td><td>110 &times; 110px</td></tr>
+            </tbody>
+          </table>
+          <div class="comp-note">文案建议一行 16 字以内 · 3s 自动消失 · 不阻塞交互</div>
+        </div>
+        <div class="comp-card">
+          <h4>Popover</h4>
+          <div class="variant-tags">
+            <span class="variant-tag">箭头右</span>
+            <span class="variant-tag">箭头左</span>
+            <span class="variant-tag">箭头下</span>
+            <span class="variant-tag">箭头上</span>
+          </div>
+          <table class="spec-table">
+            <thead><tr><th>Property</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Background</td><td><code>#FFFFFF</code></td></tr>
+              <tr><td>Text</td><td><code>#161823</code></td></tr>
+              <tr><td>Radius</td><td>8px</td></tr>
+              <tr><td>Max Width</td><td>~272px</td></tr>
+              <tr><td>Arrow</td><td>~8px</td></tr>
+              <tr><td>关闭</td><td>&times; 右上角</td></tr>
+            </tbody>
+          </table>
+          <div class="comp-note">点击关闭按钮或外部消失 · 自动避让屏幕边缘</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TopBar + Badge + Divider + Label -->
+    <div class="section">
+      <h3 class="section-title">TopBar &amp; Utilities</h3>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <h4>TopBar</h4>
+          <div class="variant-tags">
+            <span class="variant-tag">Back / Close</span>
+            <span class="variant-tag">Talkie / 星野</span>
+          </div>
+          <table class="spec-table">
+            <thead><tr><th>Property</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Total Height</td><td>98px（含状态栏 54px）</td></tr>
+              <tr><td>Nav Height</td><td>44px</td></tr>
+              <tr><td>Title</td><td>16px Medium, <code>#FFF 90%</code></td></tr>
+              <tr><td>Icon Size</td><td>24 &times; 24px</td></tr>
+              <tr><td>右侧</td><td>空 / 图标&times;1 / 图标&times;2 / 文字 / 按钮</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comp-card">
+          <h4>Badge（红点）</h4>
+          <table class="spec-table">
+            <thead><tr><th>Type</th><th>Size</th><th>Content</th></tr></thead>
+            <tbody>
+              <tr><td>point_new</td><td>32 &times; 16px</td><td>"New"</td></tr>
+              <tr><td>point_99</td><td>30 &times; 16px</td><td>"99+"</td></tr>
+              <tr><td>point_1</td><td>16 &times; 16px</td><td>数字</td></tr>
+              <tr><td>point_点</td><td>8 &times; 8px</td><td>纯圆点</td></tr>
+            </tbody>
+          </table>
+          <div class="comp-note">Background: <code style="font-family:var(--mono);font-size:11px;color:#ff375f;">#F55762</code> · 上线后 xx 版本自动消失</div>
+
+          <div class="sub">Divider（分割线）</div>
+          <table class="spec-table">
+            <thead><tr><th>Type</th><th>Direction</th><th>Size</th></tr></thead>
+            <tbody>
+              <tr><td>X</td><td>水平</td><td>100% &times; 0.5px</td></tr>
+              <tr><td>Y</td><td>垂直</td><td>0.5px &times; 16px</td></tr>
+            </tbody>
+          </table>
+          <div class="comp-note">Color: <code style="font-family:var(--mono);font-size:11px;color:var(--accent);">#FFF 6%</code></div>
+
+          <div class="sub">Label</div>
+          <table class="spec-table">
+            <thead><tr><th>Type</th><th>Colors</th><th>Size</th></tr></thead>
+            <tbody>
+              <tr><td>Dot</td><td>Recommend / Red / Yellow / Blue</td><td>12 &times; 12px</td></tr>
+              <tr><td>VIP</td><td>tk-std / tk-pro / xy-std / xy-pro</td><td>54 &times; 16px</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div id="motion" class="section-anchor">
+    <div class="page-header">
+      <h2>Motion</h2>
+      <p>动效是赋予产品生机的动态视觉效果。精细而恰当的动效能清晰地传达状态、增强操控感，并以视觉化的方式呈现操作结果。动效通常与用户的交互行为相关，也包括一些与交互无关的临时状态。</p>
+    </div>
+
+    <!-- ── Effects ── -->
+    <div class="section">
+      <h3 class="section-title">Effects</h3>
+      <table class="lh-table">
+        <thead><tr><th>效果</th><th>描述</th><th>典型场景</th></tr></thead>
+        <tbody>
+          <tr><td class="token">位移 Translate</td><td style="color:var(--text-secondary);">元素在页面中的位置变化，通过 XYZ 轴不同方向的变化，向用户提示页面层级关系</td><td style="color:var(--text-tertiary);">页面转场、抽屉滑入滑出</td></tr>
+          <tr><td class="token">缩放 Scale</td><td style="color:var(--text-secondary);">元素在页面中的比例变化，用于强调页面元素，也可在平面空间中模拟 Z 轴位移</td><td style="color:var(--text-tertiary);">按钮按压反馈、弹窗出现</td></tr>
+          <tr><td class="token">旋转 Rotate</td><td style="color:var(--text-secondary);">元素在页面中的角度变化，用于暗示元素变化的方向趋势</td><td style="color:var(--text-tertiary);">展开/收起箭头、加载指示器</td></tr>
+          <tr><td class="token">透明度 Opacity</td><td style="color:var(--text-secondary);">元素在页面中的透明度变化，用于元素出现和消失的场景</td><td style="color:var(--text-tertiary);">淡入淡出、Toast 显示/隐藏</td></tr>
+          <tr><td class="token">颜色 Color</td><td style="color:var(--text-secondary);">元素在页面中的颜色变化，用于表达选中强调或状态改变</td><td style="color:var(--text-tertiary);">Hover 高亮、选中态切换</td></tr>
+          <tr class="sep"><td colspan="3"></td></tr>
+          <tr><td class="token" style="opacity:.5;">圆角 / 尺寸 / 描边 / 路径</td><td style="color:var(--text-tertiary);">其他可过渡变化属性</td><td style="color:var(--text-tertiary);">形态切换、展开面板</td></tr>
+          <tr><td class="token" style="opacity:.5;">字号 / 字重 / 文本内容</td><td style="color:var(--text-tertiary);">不可过渡变化属性，不支持平滑过渡</td><td style="color:var(--text-tertiary);">需通过缩放等方式模拟</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Duration ── -->
+    <div class="section">
+      <h3 class="section-title">Duration</h3>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:28px;max-width:560px;line-height:1.7;">
+        动效是系统时空体系的表现。应尽量保持变化的速度恒定，遵循物理规则：越长的距离 / 越大的变化，需要越长的时间。
+      </p>
+      <!-- Duration Scale Visual -->
+      <div style="background:var(--bg-card);border-radius:var(--radius);padding:36px 32px;margin-bottom:24px;">
+        <div style="display:flex;align-items:flex-end;gap:20px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border);">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">极短</div>
+            <div style="width:100%;height:4px;background:var(--accent);border-radius:2px;opacity:.5;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">50–100ms</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1.5;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">短</div>
+            <div style="width:100%;height:4px;background:var(--accent);border-radius:2px;opacity:.65;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">100–200ms</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;flex:2;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">中等</div>
+            <div style="width:100%;height:4px;background:var(--accent);border-radius:2px;opacity:.8;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">200–350ms</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;flex:2.5;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">长</div>
+            <div style="width:100%;height:4px;background:var(--accent);border-radius:2px;opacity:.9;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">350–500ms</div>
+          </div>
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;flex:3;">
+            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;letter-spacing:1px;">极长</div>
+            <div style="width:100%;height:4px;background:var(--accent);border-radius:2px;"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);">500ms+</div>
+          </div>
+        </div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--text-tertiary);line-height:1.8;">
+          <span style="color:var(--text-secondary);">微交互</span> <span style="opacity:.4;">&rarr;</span>
+          <span style="color:var(--text-secondary);">细微变化</span> <span style="opacity:.4;">&rarr;</span>
+          <span style="color:var(--text-secondary);">常规交互</span> <span style="opacity:.4;">&rarr;</span>
+          <span style="color:var(--text-secondary);">大幅运动</span> <span style="opacity:.4;">&rarr;</span>
+          <span style="color:var(--text-secondary);">复杂编排</span><br>
+          <span style="color:var(--accent);opacity:.6;">按钮Hover &nbsp; Badge出现 &nbsp; 弹窗展开 &nbsp; 页面转场 &nbsp; 多元素进场</span>
+        </div>
+      </div>
+      <!-- Enter vs Exit -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--green);font-weight:600;letter-spacing:1px;margin-bottom:12px;text-transform:uppercase;">Enter / 出现</div>
+          <div style="font-size:22px;font-weight:600;margin-bottom:8px;">标准时长</div>
+          <div style="font-size:13px;color:var(--text-tertiary);line-height:1.6;">用户需要感知元素的进入过程</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--orange);font-weight:600;letter-spacing:1px;margin-bottom:12px;text-transform:uppercase;">Exit / 消失</div>
+          <div style="font-size:22px;font-weight:600;margin-bottom:8px;">约 70–80%</div>
+          <div style="font-size:13px;color:var(--text-tertiary);line-height:1.6;">用户想要尽快离开，不再关注元素本身</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Timing Curves ── -->
+    <div class="section">
+      <h3 class="section-title">Timing Curves</h3>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:28px;max-width:560px;line-height:1.7;">
+        交互动效的曲线选择需有别于 Motion Graphics。人在主动参与交互时注意力更集中，选择曲线时应综合考虑触发手势、动画类型与设计目的。
+      </p>
+      <!-- Curve Cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+        <!-- Standard -->
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--accent);font-weight:600;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;">Standard</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">标准曲线</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;line-height:1.6;">快速响应 + 缓慢结束（长尾曲线）</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;">
+              <rect width="64" height="64" rx="8" fill="rgba(255,255,255,.03)"/>
+              <path d="M8 56 C8 56, 20 4, 56 4" stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="8" cy="56" r="3" fill="var(--accent)" opacity=".4"/>
+              <circle cx="56" cy="4" r="3" fill="var(--accent)" opacity=".4"/>
+            </svg>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-tertiary);line-height:1.6;">
+              cubic-bezier(<span style="color:var(--accent);">0.2, 0, 0, 1</span>)
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.5;">适用：元素在界面内的运动，如弹窗展开、列表滑动</div>
+          <div style="font-size:11px;color:var(--orange);margin-top:8px;">&#9888; 长尾曲线，可采用更长时长</div>
+        </div>
+        <!-- Accelerate -->
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--orange);font-weight:600;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;">Accelerate</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">加速曲线</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;line-height:1.6;">持续加速直到离开界面</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;">
+              <rect width="64" height="64" rx="8" fill="rgba(255,255,255,.03)"/>
+              <path d="M8 56 C24 56, 56 56, 56 4" stroke="var(--orange)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="8" cy="56" r="3" fill="var(--orange)" opacity=".4"/>
+              <circle cx="56" cy="4" r="3" fill="var(--orange)" opacity=".4"/>
+            </svg>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-tertiary);line-height:1.6;">
+              cubic-bezier(<span style="color:var(--orange);">0.4, 0, 1, 1</span>)
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.5;">适用：元素从界面内移出到界面外</div>
+        </div>
+        <!-- Decelerate -->
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--green);font-weight:600;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;">Decelerate</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">减速曲线</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;line-height:1.6;">带初始速度，逐渐减速停止</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;">
+              <rect width="64" height="64" rx="8" fill="rgba(255,255,255,.03)"/>
+              <path d="M8 56 C8 4, 40 4, 56 4" stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="8" cy="56" r="3" fill="var(--green)" opacity=".4"/>
+              <circle cx="56" cy="4" r="3" fill="var(--green)" opacity=".4"/>
+            </svg>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-tertiary);line-height:1.6;">
+              cubic-bezier(<span style="color:var(--green);">0, 0, 0.2, 1</span>)
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.5;">适用：元素从界面外移入到界面内</div>
+        </div>
+        <!-- Overshoot -->
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--pink);font-weight:600;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;">Overshoot</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">过冲曲线</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;line-height:1.6;">超过目标位置后回弹</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;">
+              <rect width="64" height="64" rx="8" fill="rgba(255,255,255,.03)"/>
+              <path d="M8 56 C8 56, 16 -8, 56 4" stroke="var(--pink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="8" cy="56" r="3" fill="var(--pink)" opacity=".4"/>
+              <circle cx="56" cy="4" r="3" fill="var(--pink)" opacity=".4"/>
+            </svg>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-tertiary);line-height:1.6;">
+              cubic-bezier(<span style="color:var(--pink);">0.2, 0, 0, 1.4</span>)
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.5;">适用：需要吸引注意力或情感化表达的效果</div>
+        </div>
+      </div>
+      <!-- Decision Tree -->
+      <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px 32px;">
+        <div style="font-size:12px;font-weight:600;color:var(--text-tertiary);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Curve Selection</div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);line-height:2.2;">
+          <div>元素运动方向？</div>
+          <div style="padding-left:20px;">
+            <span style="color:var(--text-tertiary);">├──</span> 界面内 &rarr; 界面外 &rarr; <span style="color:var(--orange);">Accelerate</span><br>
+            <span style="color:var(--text-tertiary);">├──</span> 界面外 &rarr; 界面内 &rarr; <span style="color:var(--green);">Decelerate</span><br>
+            <span style="color:var(--text-tertiary);">└──</span> 界面内 &rarr; 界面内<br>
+            <span style="padding-left:24px;color:var(--text-tertiary);">├──</span> 需要吸引注意力？ &rarr; <span style="color:var(--pink);">Overshoot</span><br>
+            <span style="padding-left:24px;color:var(--text-tertiary);">└──</span> 常规运动 &rarr; <span style="color:var(--accent);">Standard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Quick Reference ── -->
+    <div class="section">
+      <h3 class="section-title">Quick Reference</h3>
+      <table class="lh-table">
+        <thead><tr><th>场景</th><th>效果</th><th>曲线</th><th>时长</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--text-secondary);">按钮 Hover</td><td style="color:var(--text-secondary);">颜色 / 透明度</td><td class="token">Standard</td><td style="font-family:var(--mono);font-size:13px;">50–100ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">弹窗出现</td><td style="color:var(--text-secondary);">缩放 + 透明度</td><td class="token">Decelerate</td><td style="font-family:var(--mono);font-size:13px;">250–300ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">弹窗消失</td><td style="color:var(--text-secondary);">缩放 + 透明度</td><td class="token">Accelerate</td><td style="font-family:var(--mono);font-size:13px;">200–250ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">抽屉滑入</td><td style="color:var(--text-secondary);">位移</td><td class="token">Decelerate</td><td style="font-family:var(--mono);font-size:13px;">300–400ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">抽屉滑出</td><td style="color:var(--text-secondary);">位移</td><td class="token">Accelerate</td><td style="font-family:var(--mono);font-size:13px;">250–350ms</td></tr>
+          <tr class="sep"><td colspan="4"></td></tr>
+          <tr><td style="color:var(--text-secondary);">页面前进转场</td><td style="color:var(--text-secondary);">位移（X 轴）</td><td class="token">Standard</td><td style="font-family:var(--mono);font-size:13px;">350–450ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">页面返回转场</td><td style="color:var(--text-secondary);">位移（X 轴）</td><td class="token">Standard</td><td style="font-family:var(--mono);font-size:13px;">300–400ms</td></tr>
+          <tr class="sep"><td colspan="4"></td></tr>
+          <tr><td style="color:var(--text-secondary);">Toast 出现</td><td style="color:var(--text-secondary);">位移 + 透明度</td><td class="token">Decelerate</td><td style="font-family:var(--mono);font-size:13px;">200ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">Toast 消失</td><td style="color:var(--text-secondary);">透明度</td><td class="token">Accelerate</td><td style="font-family:var(--mono);font-size:13px;">150ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">展开/收起箭头</td><td style="color:var(--text-secondary);">旋转</td><td class="token">Standard</td><td style="font-family:var(--mono);font-size:13px;">200ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">Badge 出现</td><td style="color:var(--text-secondary);">缩放</td><td class="token">Overshoot</td><td style="font-family:var(--mono);font-size:13px;">200ms</td></tr>
+          <tr><td style="color:var(--text-secondary);">加载指示器</td><td style="color:var(--text-secondary);">旋转</td><td class="token">Linear</td><td style="font-family:var(--mono);font-size:13px;">循环</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Handoff ── -->
+    <div class="section">
+      <h3 class="section-title">Handoff</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px;">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--accent);font-weight:600;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;">Tools</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">Origami Studio<br>Principle<br>Framer</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--green);font-weight:600;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;">Deliverables</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">效果视频<br>可交互原型<br>参数说明</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;color:var(--orange);font-weight:600;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;">Parameters</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">触发条件 Trigger<br>动效对象 Target<br>变化属性 Property<br>时长 Duration<br>曲线 Timing<br>延迟 Delay</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- ═══ INTERACTION ═══ -->
+  <div id="interaction" class="section-anchor">
+    <div class="page-header">
+      <h2>Interaction</h2>
+      <p>TX 文本展示交互规范，定义了计数与时间戳在不同场景下的展示规则，覆盖中英文两套方案。全部时间采用 24 小时制。</p>
+    </div>
+
+    <!-- ── Counting Rules ── -->
+    <div class="section">
+      <h3 class="section-title">Counting Rules</h3>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="count-1" onclick="switchCountTab(this)">1-1 / 1-2</button>
+        <button class="tab" data-tab="count-2" onclick="switchCountTab(this)">2-1 / 2-2</button>
+        <button class="tab" data-tab="count-3" onclick="switchCountTab(this)">3-1 / 3-2</button>
+        <button class="tab" data-tab="count-4" onclick="switchCountTab(this)">4-1</button>
+      </div>
+      <div id="count-container"></div>
+    </div>
+
+    <!-- ── Timestamp Rules ── -->
+    <div class="section">
+      <h3 class="section-title">Timestamp Rules</h3>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="time-1" onclick="switchTimeTab(this)">1-1 / 1-2</button>
+        <button class="tab" data-tab="time-2" onclick="switchTimeTab(this)">2-1</button>
+        <button class="tab" data-tab="time-3" onclick="switchTimeTab(this)">3-1 / 3-2</button>
+        <button class="tab" data-tab="time-4" onclick="switchTimeTab(this)">4-1 / 4-2</button>
+      </div>
+      <div id="time-container"></div>
+    </div>
+
+    <!-- ── Quick Reference ── -->
+    <div class="section">
+      <h3 class="section-title">EN / CN Format Differences</h3>
+      <table class="diff-table">
+        <thead><tr><th>Item</th><th>English</th><th>Chinese</th></tr></thead>
+        <tbody>
+          <tr><td>Date separator</td><td><code>/</code> (MM/dd)</td><td><code>-</code> (MM-dd)</td></tr>
+          <tr><td>Date order</td><td><code>MM/dd/yyyy</code></td><td><code>yyyy-MM-dd</code></td></tr>
+          <tr><td>Thousand sep</td><td>Always used</td><td>Only for amounts</td></tr>
+          <tr><td>Large number</td><td><code>K / M / B</code></td><td><code>万 / 亿</code></td></tr>
+          <tr><td>Just now</td><td><code>Now</code></td><td><code>刚刚</code></td></tr>
+          <tr><td>Yesterday</td><td><code>Yesterday</code></td><td><code>昨天</code></td></tr>
+          <tr><td>Weekday</td><td><code>Monday / Mon</code></td><td><code>星期一</code></td></tr>
+          <tr><td>Relative time</td><td><code>1m / 1h / 1d</code></td><td><code>1分钟前 / 1小时前 / 1天前</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div id="layout" class="section-anchor">
+    <div class="page-header">
+      <h2>Layout</h2>
+      <p>TX 多语言布局规范。许多语言从中文翻译后在纵向和横向空间上都会扩展，设计时需预留余地，选择合适的布局策略以确保多语言兼容性。</p>
+    </div>
+
+    <!-- Extra Space Reference -->
+    <div class="section">
+      <h3 class="section-title">Translation Expansion Reference</h3>
+      <div class="rule-desc"><strong>IBM Globalization 参考标准</strong> — 基于英文字母数量，翻译到其他语言后所需的额外空间。文案越短，翻译后膨胀比例越大。</div>
+      <div style="background:var(--bg-card);border-radius:var(--radius);overflow:hidden;">
+        <!-- Visual bar chart -->
+        <div style="padding:32px 28px 28px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:90px;font-size:11px;color:var(--text-tertiary);text-align:right;flex-shrink:0;">&le; 10 chars</div>
+              <div style="flex:1;position:relative;height:28px;">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,255,255,.03);border-radius:6px;"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,rgba(255,55,95,.25),rgba(255,55,95,.08));border-radius:6px;display:flex;align-items:center;padding-left:12px;">
+                  <span style="font-family:var(--mono);font-size:11px;color:var(--pink);font-weight:500;">100% – 200%</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:90px;font-size:11px;color:var(--text-tertiary);text-align:right;flex-shrink:0;">11 – 20</div>
+              <div style="flex:1;position:relative;height:28px;">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,255,255,.03);border-radius:6px;"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:80%;background:linear-gradient(90deg,rgba(255,159,10,.2),rgba(255,159,10,.06));border-radius:6px;display:flex;align-items:center;padding-left:12px;">
+                  <span style="font-family:var(--mono);font-size:11px;color:var(--orange);font-weight:500;">80% – 100%</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:90px;font-size:11px;color:var(--text-tertiary);text-align:right;flex-shrink:0;">21 – 30</div>
+              <div style="flex:1;position:relative;height:28px;">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,255,255,.03);border-radius:6px;"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:65%;background:linear-gradient(90deg,rgba(41,151,255,.2),rgba(41,151,255,.06));border-radius:6px;display:flex;align-items:center;padding-left:12px;">
+                  <span style="font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:500;">60% – 80%</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:90px;font-size:11px;color:var(--text-tertiary);text-align:right;flex-shrink:0;">31 – 50</div>
+              <div style="flex:1;position:relative;height:28px;">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,255,255,.03);border-radius:6px;"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:48%;background:linear-gradient(90deg,rgba(41,151,255,.15),rgba(41,151,255,.04));border-radius:6px;display:flex;align-items:center;padding-left:12px;">
+                  <span style="font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:500;">40% – 60%</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:90px;font-size:11px;color:var(--text-tertiary);text-align:right;flex-shrink:0;">51 – 70</div>
+              <div style="flex:1;position:relative;height:28px;">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,255,255,.03);border-radius:6px;"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:35%;background:linear-gradient(90deg,rgba(48,209,88,.15),rgba(48,209,88,.04));border-radius:6px;display:flex;align-items:center;padding-left:12px;">
+                  <span style="font-family:var(--mono);font-size:11px;color:var(--green);font-weight:500;">31% – 40%</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:90px;font-size:11px;color:var(--text-tertiary);text-align:right;flex-shrink:0;">&gt; 70 chars</div>
+              <div style="flex:1;position:relative;height:28px;">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,255,255,.03);border-radius:6px;"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:28%;background:linear-gradient(90deg,rgba(48,209,88,.12),rgba(48,209,88,.03));border-radius:6px;display:flex;align-items:center;padding-left:12px;">
+                  <span style="font-family:var(--mono);font-size:11px;color:var(--green);font-weight:500;">30%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Problems -->
+    <div class="section">
+      <h3 class="section-title">Common i18n Problems</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px;">
+          <div style="font-size:28px;margin-bottom:12px;opacity:.3;">&#9888;</div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:6px;">定宽组件文字过长</div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">按钮、标签等固定宽度元素装不下翻译后的文案</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px;">
+          <div style="font-size:28px;margin-bottom:12px;opacity:.3;">&#8644;</div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:6px;">变宽组件错位</div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">组件宽度随文案变化导致相邻元素布局错位</div>
+        </div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px;">
+          <div style="font-size:28px;margin-bottom:12px;opacity:.3;">&#8629;</div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:6px;">文字换行导致错位</div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">翻译后文案换行打破原有布局节奏和对齐</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Strategy -->
+    <div class="section">
+      <h3 class="section-title">Horizontal Strategy</h3>
+      <div class="weight-compare">
+        <div class="weight-box" style="border:1px solid rgba(48,209,88,.15);">
+          <div class="wlabel"><span class="dot" style="background:var(--green)"></span> DO</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+            <div style="margin-bottom:8px;">&#10003; 以英文文案或翻译作为设计基准</div>
+            <div style="margin-bottom:8px;">&#10003; 标注文字框的<strong style="color:var(--text-primary);"> max-width</strong> 及距左右元素的最大间距</div>
+            <div style="margin-bottom:8px;">&#10003; 预留充足的多语言文案可扩展空间</div>
+            <div>&#10003; 用<strong style="color:var(--text-primary);">德语、俄语</strong>等长语言验证是否爆框</div>
+          </div>
+        </div>
+        <div class="weight-box" style="border:1px solid rgba(255,55,95,.15);">
+          <div class="wlabel"><span class="dot" style="background:var(--pink)"></span> DON'T</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+            <div style="margin-bottom:8px;">&#10007; 仅按中文预留文案长度</div>
+            <div style="margin-bottom:8px;">&#10007; 不标注最大宽度和超长文案处理规则</div>
+            <div style="margin-bottom:8px;">&#10007; 导致多语言文案截断、错误折行</div>
+            <div>&#10007; 只用中文/英文验证，不测试长语言</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vertical Strategy -->
+    <div class="section">
+      <h3 class="section-title">Vertical Strategy</h3>
+      <div class="rule-desc">类英语文字只占据部分字体框高度，而中文、泰语等密集/高文字通常占据整个字体框空间。同等字号下，<strong>中文、泰语等文字会比英文显示更高</strong>。</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <!-- Line height demo - correct -->
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);font-weight:600;margin-bottom:16px;">&#10003; Correct</div>
+          <div style="background:rgba(48,209,88,.06);border:1px solid rgba(48,209,88,.15);border-radius:8px;padding:16px;margin-bottom:12px;">
+            <div style="font-size:16px;line-height:1.6;color:var(--text-primary);">สวัสดีครับ</div>
+            <div style="font-size:16px;line-height:1.6;color:var(--text-primary);margin-top:4px;">Xin chào</div>
+            <div style="font-size:16px;line-height:1.6;color:var(--text-primary);margin-top:4px;">नमस्ते</div>
+          </div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">设置合理行高，保证文案完整显示</div>
+        </div>
+        <!-- Line height demo - wrong -->
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:28px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--pink);font-weight:600;margin-bottom:16px;">&#10007; Avoid</div>
+          <div style="background:rgba(255,55,95,.06);border:1px solid rgba(255,55,95,.15);border-radius:8px;padding:16px;margin-bottom:12px;overflow:hidden;">
+            <div style="font-size:16px;line-height:1.0;color:var(--text-primary);overflow:hidden;height:16px;">สวัสดีครับ</div>
+            <div style="font-size:16px;line-height:1.0;color:var(--text-primary);margin-top:4px;overflow:hidden;height:16px;">Xin chào</div>
+            <div style="font-size:16px;line-height:1.0;color:var(--text-primary);margin-top:4px;overflow:hidden;height:16px;">नमस्ते</div>
+          </div>
+          <div style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">行高过小，高文字被上下截断</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;background:var(--bg-card);border-radius:var(--radius);padding:20px 24px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-tertiary);font-weight:600;margin-bottom:10px;">Watch out for</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--text-secondary);background:rgba(255,159,10,.1);padding:4px 12px;border-radius:4px;">Thai &#127481;&#127469;</span>
+          <span style="font-size:12px;color:var(--text-secondary);background:rgba(255,159,10,.1);padding:4px 12px;border-radius:4px;">Vietnamese &#127483;&#127475;</span>
+          <span style="font-size:12px;color:var(--text-secondary);background:rgba(255,159,10,.1);padding:4px 12px;border-radius:4px;">Hindi &#127470;&#127475;</span>
+          <span style="font-size:12px;color:var(--text-secondary);background:rgba(255,159,10,.1);padding:4px 12px;border-radius:4px;">Arabic &#127462;&#127466; (RTL)</span>
+          <span style="font-size:12px;color:var(--text-secondary);background:rgba(255,55,95,.1);padding:4px 12px;border-radius:4px;">German &#127465;&#127466; (long)</span>
+          <span style="font-size:12px;color:var(--text-secondary);background:rgba(255,55,95,.1);padding:4px 12px;border-radius:4px;">Russian &#127479;&#127482; (long)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout Patterns -->
+    <div class="section">
+      <h3 class="section-title">i18n-Friendly Layout Patterns</h3>
+
+      <!-- Single column -->
+      <div class="sub-section">
+        <div class="sub-section-title">1. Prefer Single-Column Vertical Layout</div>
+        <div class="sub-section-subtitle">优先上下单列布局，每行文案可扩展空间更大</div>
+        <div class="weight-compare">
+          <div class="weight-box" style="border:1px solid rgba(48,209,88,.15);">
+            <div class="wlabel"><span class="dot" style="background:var(--green)"></span> RECOMMENDED</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="height:32px;background:rgba(48,209,88,.06);border-radius:6px;display:flex;align-items:center;padding:0 12px;"><div style="height:10px;background:rgba(48,209,88,.2);border-radius:3px;width:80%;"></div></div>
+              <div style="height:32px;background:rgba(48,209,88,.06);border-radius:6px;display:flex;align-items:center;padding:0 12px;"><div style="height:10px;background:rgba(48,209,88,.2);border-radius:3px;width:65%;"></div></div>
+              <div style="height:32px;background:rgba(48,209,88,.06);border-radius:6px;display:flex;align-items:center;padding:0 12px;"><div style="height:10px;background:rgba(48,209,88,.2);border-radius:3px;width:90%;"></div></div>
+            </div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:12px;">单列纵向，左对齐（RTL 右对齐），换行不影响排列</div>
+          </div>
+          <div class="weight-box" style="border:1px solid rgba(255,55,95,.15);">
+            <div class="wlabel"><span class="dot" style="background:var(--pink)"></span> AVOID</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="height:32px;background:rgba(255,55,95,.06);border-radius:6px;display:flex;align-items:center;padding:0 8px;"><div style="height:10px;background:rgba(255,55,95,.15);border-radius:3px;width:90%;"></div></div>
+              <div style="height:32px;background:rgba(255,55,95,.06);border-radius:6px;display:flex;align-items:center;padding:0 8px;"><div style="height:10px;background:rgba(255,55,95,.15);border-radius:3px;width:70%;"></div></div>
+              <div style="height:32px;background:rgba(255,55,95,.06);border-radius:6px;display:flex;align-items:center;padding:0 8px;overflow:hidden;"><div style="height:10px;background:rgba(255,55,95,.15);border-radius:3px;width:120%;"></div></div>
+              <div style="height:32px;background:rgba(255,55,95,.06);border-radius:6px;display:flex;align-items:center;padding:0 8px;overflow:hidden;"><div style="height:10px;background:rgba(255,55,95,.15);border-radius:3px;width:110%;"></div></div>
+            </div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:12px;">横向多列，空间受限，换行不可控</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reduce narrow columns -->
+      <div class="sub-section">
+        <div class="sub-section-title">2. Reduce Narrow Multi-Column Layout</div>
+        <div class="sub-section-subtitle">减少窄栏多列布局，移动端每行建议最多 3–4 列</div>
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:24px 28px;">
+          <div style="font-size:12px;color:var(--text-tertiary);margin-bottom:16px;">布局偏好排序（由好到差）</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+            <div style="text-align:center;">
+              <div style="background:rgba(48,209,88,.06);border:1px solid rgba(48,209,88,.12);border-radius:10px;padding:16px 12px;margin-bottom:8px;">
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="height:18px;background:rgba(48,209,88,.12);border-radius:4px;"></div>
+                  <div style="height:18px;background:rgba(48,209,88,.12);border-radius:4px;"></div>
+                  <div style="height:18px;background:rgba(48,209,88,.12);border-radius:4px;"></div>
+                  <div style="height:18px;background:rgba(48,209,88,.12);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--green);font-weight:500;">Best</div>
+              <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">多行少列松散</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="background:rgba(255,159,10,.06);border:1px solid rgba(255,159,10,.12);border-radius:10px;padding:16px 12px;margin-bottom:8px;">
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;gap:6px;"><div style="flex:1;height:18px;background:rgba(255,159,10,.12);border-radius:4px;"></div><div style="flex:1;height:18px;background:rgba(255,159,10,.12);border-radius:4px;"></div></div>
+                  <div style="display:flex;gap:6px;"><div style="flex:1;height:18px;background:rgba(255,159,10,.12);border-radius:4px;"></div><div style="flex:1;height:18px;background:rgba(255,159,10,.12);border-radius:4px;"></div></div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--orange);font-weight:500;">OK</div>
+              <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">双行紧凑</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="background:rgba(255,55,95,.06);border:1px solid rgba(255,55,95,.12);border-radius:10px;padding:16px 12px;margin-bottom:8px;">
+                <div style="display:flex;gap:4px;">
+                  <div style="flex:1;height:18px;background:rgba(255,55,95,.12);border-radius:4px;"></div>
+                  <div style="flex:1;height:18px;background:rgba(255,55,95,.12);border-radius:4px;"></div>
+                  <div style="flex:1;height:18px;background:rgba(255,55,95,.12);border-radius:4px;"></div>
+                  <div style="flex:1;height:18px;background:rgba(255,55,95,.12);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--pink);font-weight:500;">Avoid</div>
+              <div style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">单行多列</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reduce grid -->
+      <div class="sub-section">
+        <div class="sub-section-title">3. Reduce Grid-Style Layout</div>
+        <div class="sub-section-subtitle">减少宫格样式，折行后不同文案高度造成行距差异，影响排版美观</div>
+        <div class="weight-compare">
+          <div class="weight-box" style="border:1px solid rgba(48,209,88,.15);">
+            <div class="wlabel"><span class="dot" style="background:var(--green)"></span> RECOMMENDED</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="height:40px;background:rgba(48,209,88,.06);border-radius:8px;display:flex;align-items:center;padding:0 14px;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:5px;background:rgba(48,209,88,.15);flex-shrink:0;"></div>
+                <div style="height:10px;background:rgba(48,209,88,.12);border-radius:3px;width:70%;"></div>
+              </div>
+              <div style="height:40px;background:rgba(48,209,88,.06);border-radius:8px;display:flex;align-items:center;padding:0 14px;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:5px;background:rgba(48,209,88,.15);flex-shrink:0;"></div>
+                <div style="height:10px;background:rgba(48,209,88,.12);border-radius:3px;width:55%;"></div>
+              </div>
+              <div style="height:40px;background:rgba(48,209,88,.06);border-radius:8px;display:flex;align-items:center;padding:0 14px;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:5px;background:rgba(48,209,88,.15);flex-shrink:0;"></div>
+                <div style="height:10px;background:rgba(48,209,88,.12);border-radius:3px;width:85%;"></div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:12px;">列表布局，每行扩展空间充足</div>
+          </div>
+          <div class="weight-box" style="border:1px solid rgba(255,55,95,.15);">
+            <div class="wlabel"><span class="dot" style="background:var(--pink)"></span> AVOID</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <div style="background:rgba(255,55,95,.06);border-radius:8px;padding:10px;text-align:center;">
+                <div style="width:20px;height:20px;border-radius:5px;background:rgba(255,55,95,.15);margin:0 auto 6px;"></div>
+                <div style="height:8px;background:rgba(255,55,95,.12);border-radius:3px;width:100%;"></div>
+              </div>
+              <div style="background:rgba(255,55,95,.06);border-radius:8px;padding:10px;text-align:center;">
+                <div style="width:20px;height:20px;border-radius:5px;background:rgba(255,55,95,.15);margin:0 auto 6px;"></div>
+                <div style="height:8px;background:rgba(255,55,95,.12);border-radius:3px;width:100%;margin-bottom:4px;"></div>
+                <div style="height:8px;background:rgba(255,55,95,.12);border-radius:3px;width:40%;"></div>
+              </div>
+              <div style="background:rgba(255,55,95,.06);border-radius:8px;padding:10px;text-align:center;">
+                <div style="width:20px;height:20px;border-radius:5px;background:rgba(255,55,95,.15);margin:0 auto 6px;"></div>
+                <div style="height:8px;background:rgba(255,55,95,.12);border-radius:3px;width:100%;"></div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:12px;">宫格布局，折行导致高度不一致</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="section">
+      <h3 class="section-title">i18n Review Checklist</h3>
+      <table class="lh-table">
+        <thead><tr><th>#</th><th>Check Item</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td class="token">1</td><td style="color:var(--text-secondary);">翻译扩展空间</td><td style="color:var(--text-tertiary);">短文案（&le;10字母）需预留 100-200%，长文案至少 30%</td></tr>
+          <tr><td class="token">2</td><td style="color:var(--text-secondary);">布局方式</td><td style="color:var(--text-tertiary);">优先单列纵向，避免窄栏多列 / 宫格</td></tr>
+          <tr><td class="token">3</td><td style="color:var(--text-secondary);">标注 max-width</td><td style="color:var(--text-tertiary);">设计稿需标注最大宽度及超长文案处理方式</td></tr>
+          <tr><td class="token">4</td><td style="color:var(--text-secondary);">行高足够</td><td style="color:var(--text-tertiary);">覆盖泰语、越南语、印地语等高文字</td></tr>
+          <tr><td class="token">5</td><td style="color:var(--text-secondary);">长语言验证</td><td style="color:var(--text-tertiary);">用德语 / 俄语测试是否爆框截断</td></tr>
+          <tr><td class="token">6</td><td style="color:var(--text-secondary);">RTL 支持</td><td style="color:var(--text-tertiary);">阿拉伯语、希伯来语需右对齐，布局镜像</td></tr>
+          <tr><td class="token">7</td><td style="color:var(--text-secondary);">移动端列数</td><td style="color:var(--text-tertiary);">每行最多 3-4 列，超出改为横滑或折叠</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const typeScale = [
+  { category: 'Display',  styles: [{ name: 'Display Large', size: 40 },{ name: 'Display Medium', size: 34 },{ name: 'Display Small', size: 28 }]},
+  { category: 'Headline', styles: [{ name: 'Headline Large', size: 24 },{ name: 'Headline Medium', size: 22 },{ name: 'Headline Small', size: 20 }]},
+  { category: 'Title',    styles: [{ name: 'Title Large', size: 18 },{ name: 'Title Medium', size: 16 },{ name: 'Title Small', size: 14 }]},
+  { category: 'Body',     styles: [{ name: 'Body Large', size: 16 },{ name: 'Body Medium', size: 14 },{ name: 'Body Small', size: 12 }]},
+  { category: 'Label',    styles: [{ name: 'Label Large', size: 12 },{ name: 'Label Medium', size: 11 },{ name: 'Label Small', size: 10 },{ name: 'Label XSmall', size: 9 }]},
+];
+
+let currentScaleTab = 'baseline', currentLhTab = 'lh-cn';
+
+function renderScale() {
+  const em = currentScaleTab === 'emphasis';
+  const w = em ? 500 : 400, wl = em ? 'Medium' : 'Regular', sf = em ? 'Emphasized' : 'Baseline';
+  let h = '';
+  for (const c of typeScale) {
+    h += `<div class="scale-category-label">${c.category}</div>`;
+    for (const s of c.styles) {
+      const sn = s.name.split(' ').pop();
+      h += `<div class="scale-row"><div class="scale-name" style="font-size:${s.size}px;font-weight:${w};line-height:1.2;">${s.name}</div><div class="scale-meta"><span>TX/${c.category}/${sn}/${sf}</span><span>${s.size}px</span><span>${wl}</span><span>auto</span><span>0</span></div></div>`;
+    }
+  }
+  document.getElementById('scale-container').innerHTML = h;
+}
+
+function renderLhTable() {
+  const m = { 'lh-cn': 1.6, 'lh-g14': 1.4, 'lh-g15': 1.5 }[currentLhTab];
+  let h = '';
+  for (const c of typeScale) {
+    h += `<tr class="sep"><td colspan="3"></td></tr>`;
+    for (const s of c.styles) {
+      const sn = s.name.split(' ').pop(), lh = Math.round(s.size * m);
+      h += `<tr><td class="token">TX/${c.category}/${sn}</td><td>${s.size}px</td><td><strong>${lh}px</strong> <span style="font-size:11px;">(${s.size} &times; ${m})</span></td></tr>`;
+    }
+  }
+  document.getElementById('lh-body').innerHTML = h;
+}
+
+function switchTab(btn, group) {
+  btn.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  if (group === 'scale') { currentScaleTab = btn.dataset.tab; renderScale(); }
+  else { currentLhTab = btn.dataset.tab; renderLhTable(); }
+}
+
+const secs = document.querySelectorAll('.section-anchor'), navs = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  for (const s of secs) if (s.getBoundingClientRect().top <= 100) cur = s.id;
+  navs.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+renderScale();
+renderLhTable();
+
+// ── Interaction: Counting Rules ──
+const countData={
+'count-1':'<div class="sub-section"><div class="sub-section-title">Rule 1-1 — Notification / Badge</div><div class="rule-desc">常用于通知、红点，对数据量级无需有强感知。<strong>≤ 99</strong> 精确展示，<strong>&gt; 99</strong> 缩略为 99+</div><table class="rule-table"><thead><tr><th>Condition</th><th>Display</th></tr></thead><tbody><tr><td class="cond">≤ 99</td><td><code>9</code> <code>99</code></td></tr><tr><td class="cond">&gt; 99</td><td><code>99+</code></td></tr></tbody></table></div><div class="sub-section"><div class="sub-section-title">Rule 1-2 — Message Notification</div><div class="rule-desc">常用于消息通知，比红点需要更强的量级感知。<strong>≤ 999</strong> 精确展示，<strong>&gt; 999</strong> 缩略为 999+</div><table class="rule-table"><thead><tr><th>Condition</th><th>Display</th></tr></thead><tbody><tr><td class="cond">≤ 999</td><td><code>9</code> <code>99</code> <code>999</code></td></tr><tr><td class="cond">&gt; 999</td><td><code>999+</code></td></tr></tbody></table></div>',
+'count-2':'<div class="sub-section"><div class="sub-section-title">Rule 2-1 — Abbreviated (Thousands + Unit)</div><div class="rule-desc">关注数、粉丝数、浏览量等需要缩略但保留量级感知的场景。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">≤ 999</td><td>Exact</td><td><code>999</code></td></tr><tr><td class="cond">1K ~ 999,999</td><td>Thousands</td><td><code>9,999</code> <code>999,999</code></td></tr><tr><td class="cond">1M ~ 999M</td><td>xM (1 dec)</td><td><code>1M</code> <code>9.9M</code></td></tr><tr><td class="cond">≥ 1B</td><td>xB (1 dec)</td><td><code>9.9B</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">≤ 999</td><td>Exact</td><td><code>999</code></td></tr><tr><td class="cond">1000 ~ 999,999</td><td>Exact (no sep)</td><td><code>9999</code> <code>99999</code></td></tr><tr><td class="cond">100万 ~ 9999万</td><td>x万 (1 dec)</td><td><code>100万</code> <code>9999.9万</code></td></tr><tr><td class="cond">≥ 1亿</td><td>x亿 (1 dec)</td><td><code>9.9亿</code></td></tr></tbody></table></div></div></div><div class="sub-section"><div class="sub-section-title">Rule 2-2 — Abbreviated (K/万 starts earlier)</div><div class="rule-desc">与 2-1 类似，但更早开始缩略（从万级开始）。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">≤ 9,999</td><td>Thousands</td><td><code>9,999</code></td></tr><tr><td class="cond">10K ~ 999K</td><td>xK (1 dec)</td><td><code>94.9K</code> <code>999.9K</code></td></tr><tr><td class="cond">1M ~ 999M</td><td>xM (1 dec)</td><td><code>9.9M</code></td></tr><tr><td class="cond">≥ 1B</td><td>xB (1 dec)</td><td><code>9.9B</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">≤ 9,999</td><td>Exact</td><td><code>9999</code></td></tr><tr><td class="cond">1万 ~ 9999万</td><td>x万 (1 dec)</td><td><code>9.4万</code> <code>9999.9万</code></td></tr><tr><td class="cond">≥ 1亿</td><td>x亿 (1 dec)</td><td><code>9.9亿</code></td></tr></tbody></table></div></div></div>',
+'count-3':'<div class="sub-section"><div class="sub-section-title">Rule 3-1 — Exact (General)</div><div class="rule-desc">需要完整精确数字的通用场景。<strong>英文</strong>使用千分位，<strong>中文</strong>无千分位。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Value</th><th>Display</th></tr></thead><tbody><tr><td class="cond">9999</td><td><code>9,999</code></td></tr><tr><td class="cond">9999999</td><td><code>9,999,999</code></td></tr><tr><td class="cond">9999999999</td><td><code>9,999,999,999</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Value</th><th>Display</th></tr></thead><tbody><tr><td class="cond">9999</td><td><code>9999</code></td></tr><tr><td class="cond">9999999</td><td><code>9999999</code></td></tr><tr><td class="cond">9999999999</td><td><code>9999999999</code></td></tr></tbody></table></div></div></div><div class="sub-section"><div class="sub-section-title">Rule 3-2 — Exact (Amount / Asset)</div><div class="rule-desc">金额、利益点、资产等对精确度要求高的场景。<strong>中英文均使用千分位</strong>。</div><table class="rule-table"><thead><tr><th>Value</th><th>EN &amp; CN Display</th></tr></thead><tbody><tr><td class="cond">9999</td><td><code>9,999</code></td></tr><tr><td class="cond">99999</td><td><code>99,999</code></td></tr><tr><td class="cond">9999999</td><td><code>9,999,999</code></td></tr><tr><td class="cond">9999999999</td><td><code>9,999,999,999</code></td></tr></tbody></table></div>',
+'count-4':'<div class="sub-section"><div class="sub-section-title">Rule 4-1 — Exact (Progress / Special)</div><div class="rule-desc">进度条、特殊计数等场景。全场景精确完整展示，<strong>无千分位</strong>。</div><table class="rule-table"><thead><tr><th>Value</th><th>Display</th></tr></thead><tbody><tr><td class="cond">9999</td><td><code>9999</code></td></tr><tr><td class="cond">99999</td><td><code>99999</code></td></tr><tr><td class="cond">9999999</td><td><code>9999999</code></td></tr><tr><td class="cond">9999999999</td><td><code>9999999999</code></td></tr></tbody></table></div>'
+};
+
+const timeData={
+'time-1':'<div class="sub-section"><div class="sub-section-title">Rule 1-1 — Social (Precise)</div><div class="rule-desc">社交、通讯常用，需要精确到分钟的时间信息。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">&lt; 1 min</td><td>Now</td><td><code>Now</code></td></tr><tr><td class="cond">Today (≥ 1m)</td><td>HH:mm</td><td><code>03:04</code></td></tr><tr><td class="cond">Yesterday</td><td>Yesterday HH:mm</td><td><code>Yesterday 23:59</code></td></tr><tr><td class="cond">Within 7 days</td><td>Weekday HH:mm</td><td><code>Saturday 14:30</code></td></tr><tr><td class="cond">This year</td><td>MM/dd HH:mm</td><td><code>03/15 14:30</code></td></tr><tr><td class="cond">Previous years</td><td>MM/dd/yyyy HH:mm</td><td><code>12/31/2024 23:59</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">&lt; 1分钟</td><td>刚刚</td><td><code>刚刚</code></td></tr><tr><td class="cond">今天内</td><td>HH:mm</td><td><code>03:04</code></td></tr><tr><td class="cond">昨天内</td><td>昨天 HH:mm</td><td><code>昨天 23:59</code></td></tr><tr><td class="cond">7天内</td><td>星期X HH:mm</td><td><code>星期六 14:30</code></td></tr><tr><td class="cond">今年内</td><td>MM-dd HH:mm</td><td><code>03-15 14:30</code></td></tr><tr><td class="cond">非今年</td><td>yyyy-MM-dd HH:mm</td><td><code>2024-12-31 23:59</code></td></tr></tbody></table></div></div></div><div class="sub-section"><div class="sub-section-title">Rule 1-2 — Social (Fuzzy)</div><div class="rule-desc">社交、通讯，不需要精确到分钟，只需日期级别。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">&lt; 1 min</td><td>Now</td><td><code>Now</code></td></tr><tr><td class="cond">Today</td><td>HH:mm</td><td><code>03:04</code></td></tr><tr><td class="cond">Yesterday</td><td>Yesterday</td><td><code>Yesterday</code></td></tr><tr><td class="cond">Within 7 days</td><td>Weekday abbr</td><td><code>Mon</code> <code>Sat</code></td></tr><tr><td class="cond">This year</td><td>MM/dd</td><td><code>03/15</code></td></tr><tr><td class="cond">Previous years</td><td>MM/dd/yyyy</td><td><code>12/31/2024</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">&lt; 1分钟</td><td>刚刚</td><td><code>刚刚</code></td></tr><tr><td class="cond">今天内</td><td>HH:mm</td><td><code>03:04</code></td></tr><tr><td class="cond">昨天内</td><td>昨天</td><td><code>昨天</code></td></tr><tr><td class="cond">7天内</td><td>星期X</td><td><code>星期六</code></td></tr><tr><td class="cond">今年内</td><td>MM-dd</td><td><code>03-15</code></td></tr><tr><td class="cond">非今年</td><td>yyyy-MM-dd</td><td><code>2024-12-31</code></td></tr></tbody></table></div></div></div>',
+'time-2':'<div class="sub-section"><div class="sub-section-title">Rule 2-1 — Community (Relative Time)</div><div class="rule-desc">多用于社区/互动，用户需要感知距此刻的时长。<strong>优先判断分钟/小时/天，再判断跨天跨年</strong>。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">&lt; 1 min</td><td>Now</td><td><code>Now</code></td></tr><tr><td class="cond">1m ~ 59m</td><td>xm</td><td><code>1m</code> <code>59m</code></td></tr><tr><td class="cond">1h ~ 23h</td><td>xh</td><td><code>1h</code> <code>23h</code></td></tr><tr><td class="cond">1d ~ 3d</td><td>xd</td><td><code>1d</code> <code>3d</code></td></tr><tr><td class="cond">≥ 4d, this year</td><td>MM/dd</td><td><code>03/04</code></td></tr><tr><td class="cond">≥ 4d, prev year</td><td>MM/dd/yyyy</td><td><code>01/03/2025</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">&lt; 1分钟</td><td>刚刚</td><td><code>刚刚</code></td></tr><tr><td class="cond">1 ~ 59分钟</td><td>xx分钟前</td><td><code>1分钟前</code> <code>59分钟前</code></td></tr><tr><td class="cond">1 ~ 23小时</td><td>xx小时前</td><td><code>1小时前</code> <code>23小时前</code></td></tr><tr><td class="cond">1 ~ 3天</td><td>xx天前</td><td><code>1天前</code> <code>3天前</code></td></tr><tr><td class="cond">≥ 4天，今年</td><td>MM-dd</td><td><code>03-04</code></td></tr><tr><td class="cond">≥ 4天，非今年</td><td>yyyy-MM-dd</td><td><code>2025-01-03</code></td></tr></tbody></table></div></div></div>',
+'time-3':'<div class="sub-section"><div class="sub-section-title">Rule 3-1 — Common (Precise)</div><div class="rule-desc">用于资产创建等常见场景，时效性相对强。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">Today</td><td>HH:mm</td><td><code>23:59</code></td></tr><tr><td class="cond">This year</td><td>MM/dd HH:mm</td><td><code>12/31 00:00</code></td></tr><tr><td class="cond">Previous years</td><td>MM/dd/yyyy HH:mm</td><td><code>01/01/2025 00:00</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">今天内</td><td>HH:mm</td><td><code>23:59</code></td></tr><tr><td class="cond">今年内</td><td>MM-dd HH:mm</td><td><code>12-31 00:00</code></td></tr><tr><td class="cond">非今年</td><td>yyyy-MM-dd HH:mm</td><td><code>2025-01-01 00:00</code></td></tr></tbody></table></div></div></div><div class="sub-section"><div class="sub-section-title">Rule 3-2 — Common (Fuzzy)</div><div class="rule-desc">时效性一般的常见场景，只需日期级别。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">Today</td><td>HH:mm</td><td><code>23:59</code></td></tr><tr><td class="cond">This year</td><td>MM/dd</td><td><code>12/31</code></td></tr><tr><td class="cond">Previous years</td><td>MM/dd/yyyy</td><td><code>01/01/2025</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Condition</th><th>Format</th><th>Example</th></tr></thead><tbody><tr><td class="cond">今天内</td><td>HH:mm</td><td><code>23:59</code></td></tr><tr><td class="cond">今年内</td><td>MM-dd</td><td><code>12-31</code></td></tr><tr><td class="cond">非今年</td><td>yyyy-MM-dd</td><td><code>2025-01-01</code></td></tr></tbody></table></div></div></div>',
+'time-4':'<div class="sub-section"><div class="sub-section-title">Rule 4-1 — Transaction (Precise)</div><div class="rule-desc">多用于交易/收藏等需追溯详细时间点的场景。始终展示完整日期+时间。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>MM/dd/yyyy HH:mm</td><td><code>12/30/2024 23:59</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>yyyy-MM-dd HH:mm</td><td><code>2024-12-30 23:59</code></td></tr></tbody></table></div></div></div><div class="sub-section"><div class="sub-section-title">Rule 4-2 — Transaction (Fuzzy)</div><div class="rule-desc">多用于交易/收藏等只需日期的场景。始终展示完整日期。</div><div class="lang-cols"><div><div class="lang-col-label">English</div><table class="rule-table"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>MM/dd/yyyy</td><td><code>12/30/2024</code></td></tr></tbody></table></div><div><div class="lang-col-label">Chinese</div><table class="rule-table"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>yyyy-MM-dd</td><td><code>2024-12-30</code></td></tr></tbody></table></div></div></div>'
+};
+let curCountTab='count-1';
+function switchCountTab(btn){btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');curCountTab=btn.dataset.tab;document.getElementById('count-container').innerHTML=countData[curCountTab];}
+let curTimeTab='time-1';
+function switchTimeTab(btn){btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');curTimeTab=btn.dataset.tab;document.getElementById('time-container').innerHTML=timeData[curTimeTab];}
+document.getElementById('count-container').innerHTML=countData['count-1'];
+document.getElementById('time-container').innerHTML=timeData['time-1'];
+
+// ── Icon: Common Icons Reference ──
+const iconData={
+'icon-nav':'<thead><tr><th>Icon</th><th>Line (Default)</th><th>Fill (Active)</th></tr></thead><tbody><tr><td style="color:var(--text-secondary);">返回</td><td class="token">back_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">关闭</td><td class="token">close_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">搜索</td><td class="token">search_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">更多</td><td class="token">more_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">菜单</td><td class="token">hamburger_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">设置</td><td class="token">setting_line_24</td><td class="token">setting_fill_24</td></tr><tr><td style="color:var(--text-secondary);">删除</td><td class="token">delete_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">下载</td><td class="token">donwnload_line_24</td><td class="token">download_fill_24</td></tr></tbody>',
+'icon-social':'<thead><tr><th>Icon</th><th>Line (Default)</th><th>Fill (Active)</th></tr></thead><tbody><tr><td style="color:var(--text-secondary);">点赞</td><td class="token">like_line_24</td><td class="token">praise_fill_24</td></tr><tr><td style="color:var(--text-secondary);">点踩</td><td class="token">dislike_line_24</td><td class="token">refute_fill_24</td></tr><tr><td style="color:var(--text-secondary);">收藏</td><td class="token">collect_line_24</td><td class="token">collect_fill_24</td></tr><tr><td style="color:var(--text-secondary);">分享</td><td class="token">share_line_24</td><td class="token">share_fill_24</td></tr><tr><td style="color:var(--text-secondary);">评论</td><td class="token">comment_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">举报</td><td class="token">report_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">复制链接</td><td class="token">copylink_line_24</td><td style="color:var(--text-tertiary);">—</td></tr><tr><td style="color:var(--text-secondary);">反馈</td><td class="token">feedback_line_24</td><td style="color:var(--text-tertiary);">—</td></tr></tbody>',
+'icon-chat':'<thead><tr><th>Icon</th><th>Token</th><th>Style</th></tr></thead><tbody><tr><td style="color:var(--text-secondary);">聊天</td><td class="token">chat_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">麦克风</td><td class="token">chatmic_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">键盘</td><td class="token">keyboard_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">表情</td><td class="token">emoji_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">AI 回复</td><td class="token">aireply_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">加号展开</td><td class="token">plus_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">加号收起</td><td class="token">plusclose_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">发送</td><td class="token">send_fill_24</td><td style="color:var(--text-secondary);">Fill (always)</td></tr><tr><td style="color:var(--text-secondary);">重新生成</td><td class="token">regenerate_line_24</td><td style="color:var(--text-secondary);">Line</td></tr><tr><td style="color:var(--text-secondary);">复制</td><td class="token">copy_line_24</td><td style="color:var(--text-secondary);">Line</td></tr></tbody>',
+'icon-share':'<thead><tr><th>Platform</th><th>Token</th><th>Size</th></tr></thead><tbody><tr><td style="color:var(--text-secondary);">微信</td><td class="token">wechat_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">QQ</td><td class="token">qq_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">朋友圈</td><td class="token">pyq_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">小红书</td><td class="token">redbook_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">WhatsApp</td><td class="token">whatsapp_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">Discord</td><td class="token">discord_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">Instagram</td><td class="token">ins_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">Facebook</td><td class="token">facebook_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">X (Twitter)</td><td class="token">x_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">Reddit</td><td class="token">reddit_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">Snapchat</td><td class="token">snapchat_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr><tr><td style="color:var(--text-secondary);">TikTok</td><td class="token">titok_fill_36</td><td style="color:var(--text-secondary);">36px</td></tr></tbody>'
+};
+let curIconTab='icon-nav';
+function switchIconTab(btn){btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');curIconTab=btn.dataset.tab;document.getElementById('icon-ref-table').innerHTML=iconData[curIconTab];}
+document.getElementById('icon-ref-table').innerHTML=iconData['icon-nav'];
+</script>
+</body>
+</html>

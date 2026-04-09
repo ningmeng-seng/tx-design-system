@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>创建智能体</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  /* ── Reset ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ── TX Design Tokens ── */
+  :root {
+    /* Surface */
+    --surface: #121214;
+    --surface-dim: #1C1D20;
+    --surface-container: #282A2E;
+    /* Text */
+    --text-1: rgba(255,255,255,0.9);
+    --text-2: rgba(255,255,255,0.75);
+    --text-3: rgba(255,255,255,0.6);
+    --text-4: rgba(255,255,255,0.5);
+    --text-5: rgba(255,255,255,0.35);
+    /* Brand */
+    --primary: #FFD980;
+    --primary-text: #161823;
+    --secondary: #2EA7FF;
+    --error: #F55762;
+    /* Divider */
+    --divider: rgba(255,255,255,0.06);
+    /* Spacing */
+    --s0: 2px; --s1: 4px; --s2: 8px; --s3: 12px;
+    --s4: 16px; --s5: 20px; --s6: 24px; --s7: 32px;
+    /* Motion */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  body {
+    font-family: "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    background: #000;
+    color: var(--text-1);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── Phone Frame ── */
+  .phone-frame {
+    width: 390px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--surface);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ── TopBar: 54px status + 44px nav = 98px ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+  }
+  .status-bar {
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 var(--s4);
+    padding-bottom: var(--s2);
+  }
+  .status-bar-time {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-1);
+  }
+  .nav-bar {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--s4);
+    position: relative;
+  }
+  .nav-back {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-1);
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .nav-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-1);
+    white-space: nowrap;
+  }
+
+  /* ── Scrollable Content ── */
+  .content {
+    padding: 0 var(--s4);
+    padding-bottom: 120px; /* space for bottom button */
+  }
+
+  /* ── Avatar Upload ── */
+  .avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--s6) 0;
+  }
+  .avatar-upload {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--surface-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: opacity 200ms var(--ease-standard);
+  }
+  .avatar-upload:active { opacity: 0.7; }
+  .avatar-upload .icon { color: var(--text-3); }
+  .avatar-upload img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .avatar-label {
+    margin-top: var(--s2);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-3);
+  }
+
+  /* ── Form Section ── */
+  .form-section {
+    margin-top: var(--s3);
+  }
+  .form-section + .form-section {
+    margin-top: var(--s3);
+  }
+
+  .form-card {
+    background: var(--surface-dim);
+    border-radius: var(--s3);
+    padding: var(--s4);
+  }
+
+  .form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    margin-bottom: var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .form-label .required {
+    color: var(--error);
+    margin-left: var(--s1);
+  }
+  .char-count {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-4);
+  }
+
+  .form-input-wrap {
+    background: var(--surface-container);
+    border-radius: var(--s2);
+    padding: var(--s3);
+  }
+
+  .form-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-1);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    resize: none;
+  }
+  .form-input::placeholder {
+    color: var(--text-4);
+  }
+
+  .form-hint {
+    margin-top: var(--s2);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-4);
+  }
+
+  /* ── Divider inside card ── */
+  .field-divider {
+    height: 0.5px;
+    background: var(--divider);
+    margin: var(--s4) 0;
+  }
+
+  /* ── Tags ── */
+  .tags-section {
+    margin-top: var(--s4);
+  }
+  .tags-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    margin-bottom: var(--s3);
+  }
+  .tags-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .tag-item {
+    height: 28px;
+    padding: 0 var(--s3);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: var(--surface-container);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    transition: all 200ms var(--ease-standard);
+    white-space: nowrap;
+  }
+  .tag-item:active { opacity: 0.7; }
+  .tag-item.selected {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(255,217,128,0.08);
+  }
+  .tag-item.add-tag {
+    border-style: dashed;
+    color: var(--text-3);
+  }
+
+  /* ── Visibility ── */
+  .visibility-section {
+    margin-top: var(--s4);
+  }
+  .visibility-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    margin-bottom: var(--s3);
+  }
+  .visibility-options {
+    display: flex;
+    gap: var(--s2);
+  }
+  .visibility-option {
+    flex: 1;
+    height: 44px;
+    border-radius: var(--s2);
+    background: var(--surface-container);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    cursor: pointer;
+    transition: all 200ms var(--ease-standard);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-2);
+  }
+  .visibility-option:active { opacity: 0.7; }
+  .visibility-option.selected {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(255,217,128,0.06);
+  }
+  .visibility-option .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ── Voice Section ── */
+  .voice-section {
+    margin-top: var(--s4);
+  }
+  .voice-card {
+    background: var(--surface-container);
+    border-radius: var(--s2);
+    padding: var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: opacity 200ms var(--ease-standard);
+  }
+  .voice-card:active { opacity: 0.7; }
+  .voice-left {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .voice-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,217,128,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+  }
+  .voice-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s0);
+  }
+  .voice-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+  }
+  .voice-desc {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-3);
+  }
+  .voice-arrow {
+    color: var(--text-4);
+  }
+
+  /* ── Bottom Button ── */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 390px;
+    background: var(--surface);
+    padding: var(--s3) var(--s4);
+    padding-bottom: 32px; /* safe area */
+  }
+  .btn-create {
+    width: 100%;
+    height: 44px;
+    border-radius: 22px;
+    background: var(--primary);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--primary-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 200ms var(--ease-standard);
+  }
+  .btn-create:active { opacity: 0.8; }
+  .btn-create:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* ── Section Title ── */
+  .section-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    margin-bottom: var(--s3);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 390px) {
+    .phone-frame { width: 100%; }
+    .bottom-bar { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- TopBar -->
+  <div class="topbar">
+    <div class="status-bar">
+      <span class="status-bar-time">9:41</span>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="history.back()">
+        <i data-lucide="chevron-left" style="width:24px;height:24px;"></i>
+      </button>
+      <span class="nav-title">创建智能体</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Avatar Upload -->
+    <div class="avatar-section">
+      <label class="avatar-upload" for="avatarInput">
+        <i data-lucide="camera" style="width:24px;height:24px;" class="icon"></i>
+        <img id="avatarPreview" alt="">
+        <input type="file" id="avatarInput" accept="image/*" hidden>
+      </label>
+      <span class="avatar-label">上传头像</span>
+    </div>
+
+    <!-- 智能体名称 -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-label">
+          <span>智能体名称<span class="required">*</span></span>
+          <span class="char-count"><span id="nameCount">0</span>/20</span>
+        </div>
+        <div class="form-input-wrap">
+          <input class="form-input" id="agentName" type="text" maxlength="20" placeholder="给智能体起个名字">
+        </div>
+      </div>
+    </div>
+
+    <!-- 智能体简介 -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-label">
+          <span>智能体简介</span>
+          <span class="char-count"><span id="descCount">0</span>/200</span>
+        </div>
+        <div class="form-input-wrap">
+          <textarea class="form-input" id="agentDesc" maxlength="200" rows="3" placeholder="简单介绍一下你的智能体"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 人设与设定 -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-label">
+          <span>人设与设定<span class="required">*</span></span>
+          <span class="char-count"><span id="promptCount">0</span>/2000</span>
+        </div>
+        <div class="form-input-wrap">
+          <textarea class="form-input" id="agentPrompt" maxlength="2000" rows="5" placeholder="描述智能体的性格、说话风格、背景故事等"></textarea>
+        </div>
+        <div class="form-hint">详细的人设描述会让智能体的表现更加生动</div>
+      </div>
+    </div>
+
+    <!-- 开场白 -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-label">
+          <span>开场白</span>
+          <span class="char-count"><span id="greetCount">0</span>/200</span>
+        </div>
+        <div class="form-input-wrap">
+          <textarea class="form-input" id="agentGreeting" maxlength="200" rows="3" placeholder="用户打开对话时，智能体说的第一句话"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 声音选择 -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-label"><span>声音</span></div>
+        <div class="voice-card" onclick="this.classList.toggle('active')">
+          <div class="voice-left">
+            <div class="voice-icon">
+              <i data-lucide="mic" style="width:20px;height:20px;"></i>
+            </div>
+            <div class="voice-info">
+              <span class="voice-title">选择声音</span>
+              <span class="voice-desc">为智能体挑选一个合适的声音</span>
+            </div>
+          </div>
+          <div class="voice-arrow">
+            <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 标签 -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-label"><span>标签</span></div>
+        <div class="tags-grid">
+          <button class="tag-item" onclick="toggleTag(this)">日常陪伴</button>
+          <button class="tag-item" onclick="toggleTag(this)">角色扮演</button>
+          <button class="tag-item" onclick="toggleTag(this)">知识问答</button>
+          <button class="tag-item" onclick="toggleTag(this)">创意写作</button>
+          <button class="tag-item" onclick="toggleTag(this)">情感咨询</button>
+          <button class="tag-item" onclick="toggleTag(this)">游戏互动</button>
+          <button class="tag-item" onclick="toggleTag(this)">学习助手</button>
+          <button class="tag-item" onclick="toggleTag(this)">虚拟恋人</button>
+          <button class="tag-item add-tag" onclick="addCustomTag()">
+            <i data-lucide="plus" style="width:12px;height:12px;"></i>
+            自定义
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 可见性 -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-label"><span>可见性</span></div>
+        <div class="visibility-options">
+          <button class="visibility-option selected" onclick="selectVisibility(this, 'public')">
+            <i data-lucide="globe" style="width:20px;height:20px;" class="icon"></i>
+            公开
+          </button>
+          <button class="visibility-option" onclick="selectVisibility(this, 'private')">
+            <i data-lucide="lock" style="width:20px;height:20px;" class="icon"></i>
+            仅自己可见
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Button -->
+  <div class="bottom-bar">
+    <button class="btn-create" id="btnCreate" disabled>创建智能体</button>
+  </div>
+</div>
+
+<script>
+  // Init lucide icons
+  lucide.createIcons();
+
+  // Character count
+  function bindCount(inputId, countId) {
+    const input = document.getElementById(inputId);
+    const count = document.getElementById(countId);
+    input.addEventListener('input', () => {
+      count.textContent = input.value.length;
+      checkForm();
+    });
+  }
+  bindCount('agentName', 'nameCount');
+  bindCount('agentDesc', 'descCount');
+  bindCount('agentPrompt', 'promptCount');
+  bindCount('agentGreeting', 'greetCount');
+
+  // Form validation
+  function checkForm() {
+    const name = document.getElementById('agentName').value.trim();
+    const prompt = document.getElementById('agentPrompt').value.trim();
+    document.getElementById('btnCreate').disabled = !(name && prompt);
+  }
+
+  // Avatar upload
+  document.getElementById('avatarInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = document.getElementById('avatarPreview');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+      img.parentElement.querySelector('[data-lucide]').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Tag toggle
+  function toggleTag(el) {
+    el.classList.toggle('selected');
+  }
+
+  // Custom tag
+  function addCustomTag() {
+    const name = prompt('输入自定义标签');
+    if (!name || !name.trim()) return;
+    const grid = document.querySelector('.tags-grid');
+    const addBtn = grid.querySelector('.add-tag');
+    const tag = document.createElement('button');
+    tag.className = 'tag-item selected';
+    tag.textContent = name.trim();
+    tag.onclick = function() { toggleTag(this); };
+    grid.insertBefore(tag, addBtn);
+  }
+
+  // Visibility
+  function selectVisibility(el, type) {
+    document.querySelectorAll('.visibility-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Auto-resize textareas
+  document.querySelectorAll('textarea.form-input').forEach(ta => {
+    ta.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+  });
+</script>
+
+</body>
+</html>
