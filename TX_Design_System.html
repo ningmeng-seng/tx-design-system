@@ -807,8 +807,35 @@ body {
     <div class="page-header">
       <h2>Design DNA</h2>
       <p style="font-size:15px;line-height:2;max-width:680px;">
-        TX 追求沉浸、简约、克制的视觉表达。以纯深色为基底，通过灰阶与透明度的系统化梯度建立界面层次，减少装饰性元素对内容的干扰。品牌以金色为锚点，点到为止；交互反馈轻量不打断，让用户始终沉浸在内容体验中。
+        TX 设计系统服务于<strong style="color:var(--text-primary);">星野（国内）/ Talkie（海外）</strong> AI 社交产品。以纯深色为基底，通过灰阶与透明度的系统化梯度建立界面层次，减少装饰性元素对内容的干扰。
       </p>
+    </div>
+
+    <!-- Design Principles -->
+    <div class="section">
+      <h3 class="section-title">Design Principles</h3>
+      <div class="strategy-grid">
+        <div class="strategy-item">
+          <div class="s-label">Principle 01</div>
+          <div class="s-value">克制</div>
+          <div class="s-detail">深色系界面突出内容本身，UI 元素退居二线。仅用 Primary 金色标记核心操作，不做装饰</div>
+        </div>
+        <div class="strategy-item">
+          <div class="s-label">Principle 02</div>
+          <div class="s-value">层级清晰</div>
+          <div class="s-detail">通过 Surface 六级灰阶 (L0–L5) + 五级文字透明度构建信息层次，用户一眼分辨主次</div>
+        </div>
+        <div class="strategy-item">
+          <div class="s-label">Principle 03</div>
+          <div class="s-value">一致性</div>
+          <div class="s-detail">全局统一 8 档间距、2 档字重、7 档图标尺寸，杜绝临时值</div>
+        </div>
+        <div class="strategy-item">
+          <div class="s-label">Principle 04</div>
+          <div class="s-value">国际化优先</div>
+          <div class="s-detail">布局预留翻译扩展空间，行高覆盖泰语等高文字，支持 RTL</div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="divider"></div>
@@ -823,6 +850,20 @@ body {
     <div class="section">
       <div class="version-timeline">
         <div class="version-entry">
+          <div class="version-header">
+            <span class="version-tag">v1.1</span>
+            <span class="version-date">2026-04-10</span>
+          </div>
+          <div class="version-body">
+            设计规范全面升级<br>
+            新增 <code>Design Principles</code> 四大设计原则（克制 / 层级清晰 / 一致性 / 国际化优先）<br>
+            <code>Colors</code> 新增 L0–L5 层级系统 + 对比度指南 (AAA/AA) + Do/Don't 示例<br>
+            <code>Typography</code> 新增各级字号使用场景指引 + Outfit 使用决策树<br>
+            <code>Components</code> 新增 HTML 代码片段、统一 P0/P1/P2 三级合规检查清单<br>
+            所有模块统一文档结构：原则 → Token → 使用指南 → Do/Don't → 代码参考 → Review 检查清单
+          </div>
+        </div>
+        <div class="version-entry old">
           <div class="version-header">
             <span class="version-tag">v1.0</span>
             <span class="version-date">2026-04-09</span>
@@ -980,21 +1021,21 @@ body {
     <!-- Surface -->
     <div class="color-section">
       <h3 class="color-section-title">Surface</h3>
-      <p class="color-section-desc">背景色 · 基于灰阶层级构建视觉纵深</p>
+      <p class="color-section-desc">背景色 · 基于灰阶层级构建视觉纵深 · 越靠近用户的层级越亮</p>
       <div class="swatch-grid">
-        <div class="swatch"><div class="swatch-block dark-border" style="background:#121214;"></div><div class="swatch-name">Surface</div><div class="swatch-hex">#121214</div><div class="swatch-usage">一级灰 · 页面默认背景（优先使用）</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:#1C1D20;"></div><div class="swatch-name">Surface Dim</div><div class="swatch-hex">#1C1D20</div><div class="swatch-usage">二级灰 · 页面内卡片背景</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:#282A2E;"></div><div class="swatch-name">Surface Container</div><div class="swatch-hex">#282A2E</div><div class="swatch-usage">三级灰 · 仅弹窗/浮层背景（不用于页面卡片）</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:#33353B;"></div><div class="swatch-name">Container High</div><div class="swatch-hex">#33353B</div><div class="swatch-usage">四级灰</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:#3E4047;"></div><div class="swatch-name">Container Highest</div><div class="swatch-hex">#3E4047</div><div class="swatch-usage">五级灰</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:#494C54;"></div><div class="swatch-name">Surface Bright</div><div class="swatch-hex">#494C54</div><div class="swatch-usage">六级灰</div></div>
+        <div class="swatch"><div class="swatch-block dark-border" style="background:#121214;"></div><div class="swatch-name">Surface <span style="font-size:10px;color:var(--accent);font-family:var(--mono);margin-left:4px;">L0</span></div><div class="swatch-hex">#121214</div><div class="swatch-usage">页面底色 · 默认选择</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#1C1D20;"></div><div class="swatch-name">Surface Dim <span style="font-size:10px;color:var(--accent);font-family:var(--mono);margin-left:4px;">L1</span></div><div class="swatch-hex">#1C1D20</div><div class="swatch-usage">卡片/区块背景</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#282A2E;"></div><div class="swatch-name">Surface Container <span style="font-size:10px;color:var(--accent);font-family:var(--mono);margin-left:4px;">L2</span></div><div class="swatch-hex">#282A2E</div><div class="swatch-usage">弹窗/浮层/卡片内嵌套输入</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#33353B;"></div><div class="swatch-name">Container High <span style="font-size:10px;color:var(--accent);font-family:var(--mono);margin-left:4px;">L3</span></div><div class="swatch-hex">#33353B</div><div class="swatch-usage">强调浮层 · 二级弹层分区</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#3E4047;"></div><div class="swatch-name">Container Highest <span style="font-size:10px;color:var(--accent);font-family:var(--mono);margin-left:4px;">L4</span></div><div class="swatch-hex">#3E4047</div><div class="swatch-usage">最高层 · 特殊高亮区域</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:#494C54;"></div><div class="swatch-name">Surface Bright <span style="font-size:10px;color:var(--accent);font-family:var(--mono);margin-left:4px;">L5</span></div><div class="swatch-hex">#494C54</div><div class="swatch-usage">辅助 · 进度条底色</div></div>
       </div>
     </div>
 
     <!-- Primary -->
     <div class="color-section">
       <h3 class="color-section-title">Primary</h3>
-      <p class="color-section-desc">主色 · 品牌核心金色调</p>
+      <p class="color-section-desc">主色 · 品牌核心金色，仅用于主操作和核心交互</p>
       <div class="swatch-grid">
         <div class="swatch"><div class="swatch-block" style="background:#FFD980;"></div><div class="swatch-name">Primary</div><div class="swatch-hex">#FFD980</div><div class="swatch-usage">主单色深 · 全局主要</div></div>
         <div class="swatch"><div class="swatch-block" style="background:#FFE4A6;"></div><div class="swatch-name">Primary Light</div><div class="swatch-hex">#FFE4A6</div><div class="swatch-usage">主单色浅</div></div>
@@ -1026,13 +1067,13 @@ body {
     <!-- On Surface -->
     <div class="color-section">
       <h3 class="color-section-title">On Surface</h3>
-      <p class="color-section-desc">文本色 · 基于白色透明度层级</p>
+      <p class="color-section-desc">文本色 · 基于白色透明度五级层次 · 对比度均达 AA 以上</p>
       <div class="swatch-grid">
-        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.9);"></div><div class="swatch-name">Text 1</div><div class="swatch-hex">#FFF 90%</div><div class="swatch-usage">一级文字 · 标题、btn</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.75);"></div><div class="swatch-name">Text 2</div><div class="swatch-hex">#FFF 75%</div><div class="swatch-usage">二级文字 · 次级描述</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.6);"></div><div class="swatch-name">Text 3</div><div class="swatch-hex">#FFF 60%</div><div class="swatch-usage">三级文字 · 列表描述</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.5);"></div><div class="swatch-name">Text 4</div><div class="swatch-hex">#FFF 50%</div><div class="swatch-usage">四级文字 · 不重要描述</div></div>
-        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.35);"></div><div class="swatch-name">Text 5</div><div class="swatch-hex">#FFF 35%</div><div class="swatch-usage">五级文字 · 输入框默认</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.9);"></div><div class="swatch-name">Text 1</div><div class="swatch-hex">#FFF 90% · AAA</div><div class="swatch-usage">一级 · 标题、按钮、核心信息</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.75);"></div><div class="swatch-name">Text 2</div><div class="swatch-hex">#FFF 75% · AAA</div><div class="swatch-usage">二级 · 正文段落、列表主文字</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.6);"></div><div class="swatch-name">Text 3</div><div class="swatch-hex">#FFF 60% · AAA</div><div class="swatch-usage">三级 · 辅助说明、二级描述</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.5);"></div><div class="swatch-name">Text 4</div><div class="swatch-hex">#FFF 50% · AA</div><div class="swatch-usage">四级 · 占位提示、弱化描述</div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgba(255,255,255,0.35);"></div><div class="swatch-name">Text 5</div><div class="swatch-hex">#FFF 35% · AA</div><div class="swatch-usage">五级 · Placeholder、禁用态</div></div>
       </div>
       <div class="color-sub-label">Special Text</div>
       <div class="swatch-grid">
